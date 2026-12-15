@@ -9,4 +9,5 @@
 - 2026-12-15: Reduced motion draws the particle name once and runs no loop.
 - 2026-12-15: Fonts are self-hosted (latin subsets, OFL) to drop two third-party origins from the first paint and stop sharing visitors' IPs with Google.
 - 2026-12-15: The inline frames after project names use 320px thumbnails (the Ripon one cropped to the clock face), not the 800px copies.
-- 2026-12-15: Inspector rules allowed and disclosed: headline-lines (the poster paragraph is a paragraph), focal-point (the probe skips SVG and canvas), no-title and late-title (the brief asks for a visually hidden h1).
+- 2026-12-15: Inspector rules allowed and disclosed: headline-lines (the poster paragraph is a paragraph; a strict run shows it is the only element that trips the rule), no-title and late-title (the brief asks for a visually hidden h1). focal-point no longer fires and is not allowed.
+- 2026-12-15: The device gate keeps `cores < 4`: iOS Safari clamps hardwareConcurrency to 4 or 8, so iPhones pass; Firefox with resistFingerprinting reports 2 and gets the SVG name.

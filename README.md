@@ -25,14 +25,11 @@ Every path in the page is relative, so it also works from that sub-folder addres
 
 ## How the name in the first screen works
 
-The name is drawn twice:
+The name is drawn twice. An SVG wordmark shows first and stays whenever the particles can't run. Over it, `hero-particles.js` samples GALVIN G from a canvas into lime squares with three.js, 6000 on a desktop and 2500 on a phone. They scatter away from the cursor or a finger, reform, and fall into a slow wave as you scroll toward the work.
 
-- **The particle name.** `hero-particles.js` samples GALVIN G from a canvas into lime squares with three.js: 6000 on a desktop, 2500 on a phone. They scatter away from the cursor or a finger, reform, and fall into a slow wave as you scroll toward the work.
-- **The drawn name.** An SVG wordmark sits underneath. It is what shows first, and it stays whenever the particles can't run.
+`main.js` only loads the particles after the page has finished loading. It skips them when:
 
-`main.js` only loads the particles after the page has finished loading. It skips them entirely when:
-
-- WebGL 2 is missing;
+- WebGL 2 is missing or runs only in software;
 - the device reports less than 4 GB of memory or fewer than 4 cores;
 - data saver is on;
 - the browser does not support import maps.
