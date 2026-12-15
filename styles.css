@@ -700,6 +700,8 @@ html[data-accent='white'] .skills { background: var(--paper); color: var(--on-li
   white-space: nowrap;
 }
 html[data-accent='white'] .marquee__set li { border-color: var(--hairline-light); background: var(--paper-soft); }
+.marquee__set .is-project { background: #fff; border-color: #fff; color: var(--blue); font-weight: 500; }
+html[data-accent='white'] .marquee__set .is-project { background: var(--on-light); border-color: var(--on-light); color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .marquee__track { animation: marquee 40s linear infinite; }
   .marquee:hover .marquee__track, .marquee:focus .marquee__track { animation-play-state: paused; }
