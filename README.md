@@ -1,6 +1,6 @@
 # Galvin G, portfolio
 
-A one-page portfolio: who I am, my five live web projects, a short about, a few figures and how to reach me. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is.
+A one-page portfolio: a terminal you can type into, my five live web projects, a player card, my skills and how to reach me. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is.
 
 ## Run it locally
 
@@ -10,52 +10,30 @@ From this folder:
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000.
-
-Opening `index.html` straight from the file system also works, but browsers block module scripts there, so you see the drawn name instead of the particle one.
+Then open http://localhost:8000. Opening `index.html` straight from the file system works too. If a browser refuses clipboard access there, "Copy email" selects the address instead, so Ctrl+C copies it.
 
 ## Deploy to GitHub Pages
 
 1. Push this folder to a GitHub repository.
 2. In the repository, open Settings, then Pages.
-3. Under "Build and deployment", choose "Deploy from a branch", pick `main` and `/ (root)`, and save.
+3. Under "Build and deployment", choose "Deploy from a branch", pick the branch and `/ (root)`, and save.
 4. After a minute the site is live at `https://<your-username>.github.io/<repository>/`.
 
 Every path in the page is relative, so it also works from that sub-folder address.
 
-## How the name in the first screen works
+## What's in the page
 
-The name is drawn twice. An SVG wordmark shows first and stays whenever the particles can't run. Over it, `hero-particles.js` samples GALVIN G from a canvas into lime squares with three.js, 6000 on a desktop and 2500 on a phone. They scatter away from the cursor or a finger, reform, and fall into a slow wave as you scroll toward the work.
+- **Terminal (`terminal.js`).** It types a short `whoami` when the page loads, then takes commands: `help`, `about`, `projects`, `skills`, `contact`, `open <name>`, `github`, `linkedin`, `theme`, `clear`, and one `sudo` command. Up and Down go through earlier commands, and Tab completes a command or a project name. The chips under the prompt run the same commands, so on a phone you never need the keyboard. The boot text is in the HTML, so screen readers and visitors without JavaScript get the same facts; the typing is a copy hidden from screen readers.
+- **Command palette (`main.js`).** Ctrl+K, or Cmd+K on a Mac, opens a search box that jumps to any section or project. It is a native `<dialog>`, so Esc and focus handling come from the browser.
+- **Projects.** On a wide screen with a mouse, the section pins and the five cards move sideways as you scroll. On phones, tablets and with reduced motion they are a row you swipe. Each card has a real screenshot of the live app, saved in `assets/projects/` at 1400 and 700 pixels wide.
+- **Motion.** Section entrances, the stats counting up, magnetic buttons, a cursor spotlight, card tilt and a scroll-progress bar. With reduced motion turned on, everything appears at once and nothing moves; the skills marquee becomes a plain list.
 
-`main.js` only loads the particles after the page has finished loading. It skips them when:
-
-- WebGL 2 is missing or runs only in software;
-- the device reports less than 4 GB of memory or fewer than 4 cores;
-- data saver is on;
-- the browser does not support import maps.
-
-With reduced motion turned on, the particles are drawn once, as a still name. The animation pauses when the tab is hidden or the first screen is scrolled away, and the pixel ratio is capped at 2.
-
-The real title for screen readers and search engines is a visually hidden `<h1>Galvin G</h1>`.
-
-three.js 0.187.0 is loaded from jsDelivr, pinned, with integrity hashes in the import map in `index.html`. It is about 156 KB compressed. To update it, change every `0.187.0` in the import map and recompute both hashes.
+All the JavaScript together is about 9 KB compressed, with no libraries.
 
 ## Editing the projects
 
-Each name in the work paragraph links to a details panel by id (`href="#p-fairsplit"` opens `id="p-fairsplit"`). If a name and a panel don't match, the script leaves every panel visible as a plain list and logs an error in the console.
+Each project is one `<li class="card">` in `index.html`. The terminal and the palette read the project list from those cards (`data-slug`, `data-live` and the card's heading), so adding or renaming a card updates both. To refresh the screenshots, run `python .taste-skill/restyle/shoot.py` while the server is up. That script lives in a folder git ignores, so copy it somewhere you keep if you want it later.
 
-A short name sits in a `<span class="nb">` with its picture and comma so they never split across lines. Leave a long name, like Weather Data Analyzer, outside that span, or it can run past the edge of the screen.
+## Licences
 
-## Credits and licences
-
-The pictures are from Wikimedia Commons, cropped and shown in black and white:
-
-- "Sunrise at Chennai Marina beach" by Irfanahmed605, CC BY-SA 4.0
-- "Chennai Central Railway Station Building" by Rangan Datta Wiki, CC BY-SA 4.0
-- "Kapaleeshwarar Temple, Mylapore, Chennai, India" by N. Vivekananthamoorthy, CC BY 4.0
-- "Ripon building chennai" by Dreamora96x, CC0
-- "1911 Map of Chennai Tamil Nadu India" by Internet Archive Book Images, CC BY-SA 2.0
-
-Source pages are in `assets/credits.json` and in the page footer.
-
-The fonts, Imbue and Albert Sans, are under the SIL Open Font License; the licence texts are in `assets/fonts/`. three.js is under the MIT License.
+Inter and JetBrains Mono are under the SIL Open Font License; the licence texts are in `assets/fonts/`. The project screenshots are of my own apps.

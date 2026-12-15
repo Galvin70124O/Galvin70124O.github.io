@@ -10,4 +10,7 @@
 
 - loads in under 3 seconds on a mid-range phone;
 - works without script, from the keyboard, and with a screen reader;
-- 0 FAIL from the taste-skill inspector at 1440, 768 and 390 px.
+- no overflow, clipped text or unreadable contrast at 1440, 768 and 390 px;
+- Lighthouse 90+ in performance, accessibility, best practices and SEO.
+
+Style follows `DESIGN.md` in the project root. The taste-skill inspector's style bans (gradients, mono, shadows) do not apply to this direction; only real bugs it finds are fixed.
