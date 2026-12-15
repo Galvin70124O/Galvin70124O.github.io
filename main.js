@@ -110,7 +110,33 @@
     root.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
   }
 
+  // The particle name in the hero. It loads after the page, and only where it can run well;
+  // everywhere else (no WebGL, a low-powered or data-saving device, an old browser) the SVG name stays.
+  function initHeroParticles() {
+    const memoryGb = navigator.deviceMemory || 8;
+    const cores = navigator.hardwareConcurrency || 8;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    if (memoryGb < 4 || cores < 4 || saveData) return;
+    if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) return;
+
+    // Probed after the page has loaded: creating a GL context costs main-thread time a first paint should not wait on.
+    const load = () => {
+      // Software-only WebGL counts as low-powered: skip the download the renderer would refuse anyway.
+      const probe = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+      if (!probe) return;
+      const lose = probe.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      import('./hero-particles.js').catch((error) => {
+        console.error('The particle name could not load; the SVG name stays.', error);
+      });
+    };
+    const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 200));
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+  }
+
   initReveals();
   initProjects();
   initCursor();
+  initHeroParticles();
 })();
