@@ -45,5 +45,5 @@ There are no dependencies and no secrets. No `innerHTML`, `eval` or storage is u
 1. A real phone (iOS Safari and Android Chrome): the swipe row, the chips, and that the keyboard stays closed.
 2. The live GitHub Pages URL: rerun Lighthouse there.
 3. LinkedIn: click the link by hand.
-4. Wording to confirm: CarbonTrack, Smart Irrigation Controller ("A team project."), and the Express tag on FairSplit.
+4. Wording: resolved. CarbonTrack now matches the summary sentence on its live page; the Smart Irrigation Controller line is the owner's wording; Express stays on FairSplit (`server/package.json` lists `express`, and `server/src/app.ts` imports it and calls `express()`).
 5. Add an `og:image` once the Pages URL is known.
