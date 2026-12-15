@@ -78,6 +78,11 @@
     }
     const cards = track.querySelectorAll('.card');
     const last = cards[cards.length - 1];
+    if (!last) {
+      el.classList.remove('is-pinned');
+      showcase.pinned = false;
+      return;
+    }
     const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
     showcase.maxX = Math.max(0, last.getBoundingClientRect().right + gutter - root.clientWidth);
     el.style.height = `${window.innerHeight + showcase.maxX}px`;

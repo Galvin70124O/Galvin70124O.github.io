@@ -196,7 +196,7 @@
   }
 
   // ---------- input: history and Tab completion ----------
-  const history = [];
+  const pastCommands = [];
   let historyAt = 0;
   let lastTabValue = null;
 
@@ -215,22 +215,22 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const value = input.value;
-    if (value.trim()) history.push(value.trim());
-    historyAt = history.length;
+    if (value.trim()) pastCommands.push(value.trim());
+    historyAt = pastCommands.length;
     input.value = '';
     lastTabValue = null;
     run(value);
   });
 
   input.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowUp' && history.length) {
+    if (event.key === 'ArrowUp' && pastCommands.length) {
       event.preventDefault();
       historyAt = Math.max(0, historyAt - 1);
-      input.value = history[historyAt];
-    } else if (event.key === 'ArrowDown' && history.length) {
+      input.value = pastCommands[historyAt];
+    } else if (event.key === 'ArrowDown' && pastCommands.length) {
       event.preventDefault();
-      historyAt = Math.min(history.length, historyAt + 1);
-      input.value = history[historyAt] || '';
+      historyAt = Math.min(pastCommands.length, historyAt + 1);
+      input.value = pastCommands[historyAt] || '';
     } else if (event.key === 'Tab' && !event.shiftKey && input.value.trim()) {
       // Only take Tab when there is something to complete; otherwise it moves focus as usual (no keyboard trap).
       const value = input.value;
