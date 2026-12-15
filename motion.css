@@ -1,0 +1,82 @@
+/* Motion: scroll progress, entrances, spotlight, card tilt, marquee. Transform and opacity only.
+   html.lite (set in the head) is the lighter set for phones, touch, low-core devices and reduced motion. */
+
+/* ---------- scroll progress ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ice), #ffffff, var(--pink));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+html:not(.js) .progress { display: none; }
+
+/* ---------- entrances ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- card tilt ---------- */
+.card.is-tilting { transition: transform 0.12s linear; }
+
+/* ---------- cursor spotlight (desktop mouse only, added by main.js) ---------- */
+.spotlight {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 80;
+  mix-blend-mode: screen; /* adds light on dark fields, leaves the paper chapter as it is */
+  width: 640px; height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(124, 196, 255, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.spotlight.is-on { opacity: 1; }
+
+/* ---------- skills marquee ---------- */
+.marquee {
+  margin-top: clamp(40px, 6vw, 72px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee:focus-visible { outline-offset: -2px; }
+.marquee__track { display: flex; width: max-content; }
+.marquee__set { display: flex; gap: 14px; padding-right: 14px; }
+.marquee__set li {
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.marquee__set .is-project { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track { animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee__track, .marquee:focus .marquee__track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; padding: 0 var(--gutter); }
+  .marquee__track { width: auto; }
+  .marquee__set { flex-wrap: wrap; }
+  .marquee__set[aria-hidden='true'] { display: none; }
+}

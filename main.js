@@ -268,7 +268,8 @@
 
   // ---------- command palette: Ctrl+K / Cmd+K, a native modal dialog (Esc, focus containment and return built in) ----------
   function paletteItems() {
-    const sections = [['top', 'Top'], ['projects', 'Projects'], ['about', 'About'], ['skills', 'Skills'], ['contact', 'Contact']]
+    const sections = [['top', 'Top'], ['terminal', 'Terminal'], ['projects', 'Projects'], ['about', 'About'], ['experience', 'Experience'],
+      ['certificates', 'Certificates'], ['skills', 'Skills'], ['resume', 'Resume'], ['contact', 'Contact']]
       .map(([id, label]) => ({ label, kind: 'Section', run: () => goTo(id) }));
     const projects = [...document.querySelectorAll('.card')].map((card) => ({
       label: card.querySelector('.card__name').textContent.trim(),

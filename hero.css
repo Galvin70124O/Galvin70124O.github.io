@@ -1,0 +1,65 @@
+/* Hero: the blue field, aurora, stacked name, photo circle, chips, clock. Owned by the hero work. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(96px, 12vh, 140px) var(--gutter) clamp(40px, 6vh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(24px, 4vh, 40px);
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 15% 0%, var(--blue), var(--blue-deep));
+}
+.fields-on .hero { background: radial-gradient(120% 90% at 15% 0%, var(--blue), var(--blue-deep)); }
+
+.aurora, .hero__grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.hero__corner { position: absolute; top: 88px; color: var(--ink-mute); }
+.hero__corner--where { left: var(--gutter); }
+.hero__corner--clock { right: var(--gutter); }
+
+.hero__stage { position: relative; }
+.hero__name {
+  font-family: var(--display);
+  font-size: clamp(3.25rem, 14vw, 15rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+.name__line { display: block; white-space: nowrap; }
+.name__line > span { display: inline-block; }
+
+.avatar {
+  position: relative;
+  width: clamp(150px, 19vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.avatar__mono {
+  display: grid;
+  place-items: center;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, var(--ice) 55%, var(--pink));
+  color: var(--blue-deep);
+  font-family: var(--display);
+  font-size: 0.5em;
+  font-weight: 700;
+}
+.hero__chips { display: none; }
+
+.hero__lead { max-width: 24ch; font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
