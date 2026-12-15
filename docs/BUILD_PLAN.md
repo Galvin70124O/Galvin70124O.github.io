@@ -30,4 +30,4 @@ Progress checklist for the restyle. Every item in section 3 of the brief is in s
 - [x] Console errors, link statuses, greps (phone, green, three.js)
 - [x] Reduced-motion and JS-off passes
 - [x] Lighthouse numbers
-- [ ] Reality check
+- [x] Reality check (docs/REVIEW.md; owner checks left: real phone, live Pages, LinkedIn, wording)
