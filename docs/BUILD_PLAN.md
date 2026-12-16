@@ -1,33 +1,25 @@
-# Build plan: restyle (branch `restyle`)
+# Build plan: v2 (branch `v2`)
 
-Progress checklist for the restyle. Every item in section 3 of the brief is in scope.
+Progress checklist for v2. Every item in the v2 brief is in scope.
 
 ## Setup
-- [x] Branch `restyle` from `master`; read the old build
-- [x] Style references read; merged `DESIGN.md` in the project root
-- [x] Links checked; real screenshots of the five featured apps in `assets/projects/`
-- [x] Old Chennai pictures, credits, Imbue/Albert Sans, `hero-particles.js` removed; Inter + JetBrains Mono self-hosted
+- [x] Branch `v2` from `master`; read the restyle build
+- [x] GitHub avatar checked: a drawn character, not a photo, so the circle shows a "G" monogram until a real photo arrives
+- [x] `assets/resume.pdf` absent, so the Resume button asks for it by email
+- [x] Space Grotesk self-hosted (latin, variable 400 to 700, OFL)
+- [x] Skeleton: tokens, chapter fields, every section with its exact copy, hooks for motion (commit b606259)
 
-## Section 3 features
-- [x] 3.1 Terminal hero: boot sequence; help, about, projects, skills, contact, open <name>, github, linkedin, clear, theme, sudo hire galvin; history arrows; Tab completion; unknown-command hint; chips; huge name + tagline + View projects / Contact; no-JS text
-- [x] 3.2 Command palette: Ctrl+K / Cmd+K, sections and projects, keyboard, Esc
-- [x] 3.3 Pinned horizontal showcase: five cards, real screenshots, 3D tilt, true tags, Live + Code, hosting note; phones get a swipe list
-- [x] 3.4 Also built: CarbonTrack, Smart Irrigation Controller (team), sign-language glove (team)
-- [x] 3.5 About player card with Loadout chips
-- [x] 3.6 Stats strip with count-up (5, 7, year 2, summer 2027)
-- [x] 3.7 Skills marquee on blue, paused on hover/focus and reduced motion
-- [x] 3.8 Contact: Let's talk, visible email + mailto + copy with "Copied", LinkedIn, GitHub
-- [x] 3.9 Motion: smooth scroll, staggered entrances, magnetic buttons, cursor spotlight (desktop), scroll-progress bar
-- [x] 3.10 Footer: giant wordmark, credit line, Back to top
+## Build (parallel)
+- [x] A. Hero: blue field, aurora, grain, stacked gradient name with letter rise, monogram circle with ring, float and tilt, status pill, IST clock, glass chips, three buttons; OG image
+- [x] B. Terminal section with animated gradient border; `experience`, `resume`, `certificates`; every output updated. About (Graduating 2029), Experience, Certificates, Skills (20 chips), Resume, Contact
+- [x] C. Motion: chapter field crossfade, entrances, magnetic buttons, count-ups, marquee, footer reveal, progress bar, spotlight, card edge glow, lite mode
+- [x] Build committed (240f5ea)
 
-## Clean-up and SEO
-- [x] title, description, Open Graph, SVG "G" favicon, JSON-LD Person, one h1
-- [x] README and DECISIONS updated
-
-## Verify
-- [x] Screenshots 1440 / 768 / 390, fixed what looked wrong
-- [x] Terminal, palette, keyboard-only test
-- [x] Console errors, link statuses, greps (phone, green, three.js)
-- [x] Reduced-motion and JS-off passes
-- [x] Lighthouse numbers
-- [x] Reality check (docs/REVIEW.md; owner checks left: real phone, live Pages, LinkedIn, wording)
+## Integrate and verify
+- [x] Seams fixed (hero tokens after the field switch, contact glow, hero bottom); CSS kept in four files (see DECISIONS)
+- [x] Screenshots 1440 / 768 / 390, normal, reduced motion, JS off: 0px overflow, 0 console errors
+- [x] Terminal test 65/65, palette test 16/16, keyboard walk 38 to 40 stops
+- [x] Console errors, external link statuses, phone-number count in tree and history (0 and 0)
+- [x] Lighthouse mobile 96/100/100/100 (two runs), desktop 99/100/100/100
+- [ ] Independent review, fix its top issues
+- [ ] README, DECISIONS, DESIGN.md, REVIEW.md

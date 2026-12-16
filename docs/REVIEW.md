@@ -1,49 +1,48 @@
-# Review of the restyle (branch `restyle`, 2026-12-15)
+# Review of v2 (branch `v2`, 2026-12-16)
 
-Reality check and AI code audit of the `restyle` branch. Last full run: after the skills marquee became a mix of skills and project names. Test scripts and screenshots are in `.taste-skill/restyle/`, which git ignores.
+Reality check, AI code audit and an independent review of the `v2` branch. Test scripts and screenshots are in `.taste-skill/v2/`, which git ignores. The local server is `python -m http.server 8770 --bind 127.0.0.1`.
 
 ## Evidence
 
 | Check | Command | Result |
 |---|---|---|
-| Interactions | `python .taste-skill/restyle/interact.py` | 33/33 pass: every terminal command, history, Tab completion, Tab leaves an empty prompt, chips, `sudo hire galvin` scrolls to and focuses contact, Ctrl+K palette with arrows, Enter and Esc, copy email, focus inside the pinned track stays on screen, no console errors |
-| Journeys | `python .taste-skill/restyle/journeys.py` | 6/6 pass: phone chip taps without opening the keyboard, terminal link to a card, palette from the top bar, Back to top, white accent |
-| Keyboard walk | `python .taste-skill/restyle/tabwalk.py` | 34 stops at 1440, 768 and 390; none off screen once entrances settle. At 390 the marquee's focus ring starts up to 28px below the screen edge while it slides in, under a second |
-| Screenshots | `python .taste-skill/restyle/shots.py` | 1440, 768, 390: normal, reduced motion and JS off; 0px horizontal overflow in all nine |
-| Lighthouse mobile (5 runs) | `npx lighthouse@12` | Performance median 97 (90 to 99), accessibility 100, best practices 100, SEO 100; LCP 2.1 to 2.2 s, CLS 0 |
-| Lighthouse desktop | `npx lighthouse@12 --preset=desktop` | 100 / 100 / 100 / 100 |
-| Links in the shipped files | curl, following redirects | 12 return 200. FORAGE returns 303 (a Streamlit redirect) and loads in a real browser. LinkedIn returns 999, its block on scripts, so it is unverified |
-| Leftovers | grep, plus `git log --all -S` with the phone number (the number itself is never written into the repo) | No phone number in the tree or the history; no three.js, lime or old fonts |
-| Taste-skill lint and inspector | `lint.mjs`, `inspect.mjs` | Every FAIL is a style ban this direction lifts (gradient, mono, shadow, hairline, outlined box, numbering, eyebrow, gradient text, glass) or a deliberate layout (swipe row past the edge). Real bugs fixed: 100vh on the pin, 11px badge and palette text |
+| Terminal | `python .taste-skill/v2/b/term_test.py` | 65/65 pass: every command including `experience`, `certificates` and `resume`, history, Tab completion, chips, `theme`, `sudo hire galvin`, no console errors |
+| Palette and contact | `python .taste-skill/v2/palette_test.py` | 16/16 pass: Ctrl+K opens with the input focused, lists every chapter and project, Enter jumps, arrows and Esc work, Copy email works, the email shows as text, the Resume buttons open an email and nothing links to a missing `resume.pdf` |
+| Keyboard walk | `python .taste-skill/v2/tabwalk.py` | 40 stops at 1440 and 768, 38 at 390. The marquee's focus ring starts below the screen while the smooth scroll and its entrance run, then lands on screen |
+| Screenshots | `python .taste-skill/v2/shots.py full 1440,768,390 normal,reduced,nojs full` and `chapters.py` | 1440, 768, 390 in normal, reduced motion and JS off: 0px horizontal overflow and no console errors in all nine. Every chapter readable at 1440 and 390 |
+| Lighthouse mobile (2 runs) | `npx lighthouse@12` | 96 / 100 / 100 / 100 both runs; LCP 2.6 s, TBT 0 to 10 ms, CLS 0.002 |
+| Lighthouse desktop | `npx lighthouse@12 --preset=desktop` | 99 / 100 / 100 / 100; LCP 0.5 s, CLS 0 |
+| Links in the shipped files | curl, following redirects | 13 return 200. FORAGE returns 303 (a Streamlit redirect) and loads in a real browser. LinkedIn returns 999, its block on scripts, so it is unverified |
+| Phone number | count of matches only, with the number split across two shell variables so it is never written down | 0 in the tree, 0 in `git log --all -p` |
+| Honesty and colour | grep | No "verified", TypeScript, Docker, Tailwind, Node.js, three.js, particles, green or lime. No hex or rgba colour in the CSS is green |
+| JavaScript size | `wc -c *.js` | 35,680 bytes in total, under the 150 KB budget |
+| Share image | PIL | `assets/og.png` is 1200x630 and 144,990 bytes |
 
 Local numbers come from `python -m http.server`, which sends no compression or cache headers, so GitHub Pages should score at least as well.
 
-## Issues found and fixed during the check
+## Issues found and fixed during the build
 
-- A sideways overflow under reduced motion: cards lost their transform, so the `.sr-only` labels escaped the scroll row. Fixed with `position: relative` on cards.
-- JS-only controls (palette button, help chip, Copy email, prompt) showed with JS off, because `display` rules overrode `hidden`. Fixed with a global `[hidden]` rule.
-- The phone-size "Jump to" button had no accessible name. Fixed with `aria-label`.
-- Tab into a card in the pinned track did not bring it on screen. Fixed by scrolling with `behavior: 'instant'`.
-- `content-visibility` on below-fold sections made the jump to Contact land 284px off. Reverted.
-- The hero name started at opacity 0 until script ran, which delayed the largest paint. It now rises with a CSS transform only.
-- The first version of this record quoted the phone-number search command, which put the number into an unpushed commit. That commit was amended, and no branch contains the number.
+- `body [data-field]` outranked `.hero`, so the hero lost its gradient with JS off. The field rules are now wrapped in `:where()`, which gives them zero priority.
+- Selected text was white on pink, about 2.8:1. It is now navy on pink.
+- Once the page field turned navy, the hero buttons went blue on blue. The hero now always keeps the blue tokens.
+- The name's space collapsed, so it read "GALVING". The space now keeps `white-space: pre`.
+- Seams at the bottom of the hero and around the contact glow. Both fixed.
 
 ## AI code audit
 
-| Severity | Where | Issue | Status |
-|---|---|---|---|
-| Low | `terminal.js` | `const history` shadowed `window.history` | Renamed to `pastCommands` |
-| Low | `main.js` `measureShowcase` | Would throw if the track had no cards | Guarded |
-| Low | `main.js` palette | Re-renders the list when the hovered item changes | Left; five sections and seven items |
+No findings. There are no dependencies and no secrets. No `innerHTML`, `eval`, storage or `fetch` is used, and every `target="_blank"` link has `rel="noopener"`. The clipboard fallback tells the visitor when copying fails.
 
-There are no dependencies and no secrets. No `innerHTML`, `eval` or storage is used. User input is only ever written with `textContent`. Every `target="_blank"` link has `rel="noopener"`.
+## Photo and resume
 
-## Verdict
+- The GitHub avatar is a drawn character, not a photo of a person, so the hero shows a "G" monogram. The README says how to swap in a photo.
+- There is no `assets/resume.pdf`, so every Resume button opens an email with the subject "Resume request", and the Resume section says the resume is available on request.
 
-**NEEDS WORK, owner checks only.** About 95% of the brief is done and verified; rating B+. What is left can't be checked from here:
+## Independent review
 
-1. A real phone (iOS Safari and Android Chrome): the swipe row, the chips, and that the keyboard stays closed.
-2. The live GitHub Pages URL: rerun Lighthouse there.
-3. LinkedIn: click the link by hand.
-4. Wording: resolved. CarbonTrack now matches the summary sentence on its live page; the Smart Irrigation Controller line is the owner's wording; Express stays on FairSplit (`server/package.json` lists `express`, and `server/src/app.ts` imports it and calls `express()`).
-5. Add an `og:image` once the Pages URL is known.
+Pending.
+
+## Not verified
+
+- A real phone (only Chromium's phone emulation was used), Firefox and Safari.
+- The live site, until `v2` is merged and pushed.
+- The LinkedIn link, which blocks scripts.

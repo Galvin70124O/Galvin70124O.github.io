@@ -1,129 +1,84 @@
 ---
-version: 1
+version: 2
 name: galvin-portfolio
 description: |
-  A developer-who-games portfolio told in full-bleed chapters: near-black, white and one electric blue, each
-  taking the whole width of the page in turn. Display type is very large, light-weight Inter with tight tracking;
-  terminal panels and small technical labels are set in JetBrains Mono. Real screenshots of the live apps carry
-  the projects chapter. Depth comes from soft blue radial glows, a faint grain and thin translucent borders.
-  Inspired by two public design write-ups (a console-maker's chaptered marketing site and a terminal app's
-  site); no names, logos, fonts or copy from either are used.
+  A recruiter-facing portfolio told in saturated colour chapters. An electric-blue hero with a huge stacked name in a
+  white-ice-pink gradient, a monogram circle and a slow aurora; then navy, off-white and lavender chapters that take
+  over the whole field as you scroll. Display type is Space Grotesk, text is Inter, labels and the terminal are
+  JetBrains Mono. Gradients, glow, glass and rounded corners are part of the look.
 
 colors:
-  canvas: "#07080b"          # near-black, slightly cool: hero, projects, contact, footer
-  canvas-raised: "#0e1117"   # cards and the terminal window on black
-  canvas-sunk: "#05060a"     # terminal body
-  paper: "#ffffff"           # the white chapter (about)
-  paper-soft: "#f3f5f9"      # cards on white
-  blue: "#0070d1"            # the brand blue: filled buttons, the blue chapter, links on white
-  blue-pressed: "#005fb3"
-  blue-bright: "#2f8cff"     # glows, focus rings, accents and links on black
-  on-dark: "#f5f7fa"
-  on-dark-body: "rgba(245,247,250,0.72)"
-  on-dark-mute: "rgba(245,247,250,0.56)"
-  on-light: "#07080b"
-  on-light-body: "rgba(7,8,11,0.72)"
-  hairline-dark: "rgba(255,255,255,0.10)"
-  hairline-light: "rgba(7,8,11,0.10)"
-  status: "#ffb547"          # the one warm colour: the small "available" dot only
+  blue: "#1f3bff"         # hero, resume, contact; primary buttons on navy and paper
+  blue-deep: "#0a14b8"    # where the blue field deepens; ink on white buttons
+  navy: "#0a0e2a"         # terminal, projects, footer
+  navy-raised: "#121838"  # project cards and the palette
+  paper: "#f4f3ef"        # About, Experience, Certificates
+  lav-bg: "#14112b"       # Skills field
+  lav: "#a98bdc"          # Skills accent
+  pink: "#ff5fa2"         # highlight only: the name gradient, the status dot, the share image
+  ice: "#7cc4ff"          # highlight only on blue; links and focus on navy
 
 typography:
-  display:  { fontFamily: Inter, fontSize: "clamp(4.5rem, 17vw, 17rem)", fontWeight: 300, lineHeight: 0.86, letterSpacing: -0.055em }
-  h2:       { fontFamily: Inter, fontSize: "clamp(2.5rem, 6.2vw, 5.5rem)", fontWeight: 300, lineHeight: 1, letterSpacing: -0.04em }
-  h3:       { fontFamily: Inter, fontSize: "clamp(1.4rem, 2.2vw, 1.9rem)", fontWeight: 500, lineHeight: 1.15, letterSpacing: -0.02em }
-  lead:     { fontFamily: Inter, fontSize: "clamp(1.15rem, 1.6vw, 1.4rem)", fontWeight: 400, lineHeight: 1.45 }
-  body:     { fontFamily: Inter, fontSize: 1.0625rem, fontWeight: 400, lineHeight: 1.6 }
-  small:    { fontFamily: Inter, fontSize: 0.875rem, fontWeight: 400, lineHeight: 1.5 }
-  button:   { fontFamily: Inter, fontSize: 0.9375rem, fontWeight: 600, letterSpacing: 0.01em }
-  mono:     { fontFamily: JetBrains Mono, fontSize: 0.9375rem, fontWeight: 400, lineHeight: 1.6 }
-  label:    { fontFamily: JetBrains Mono, fontSize: 0.75rem, fontWeight: 500, letterSpacing: 0.08em, textTransform: uppercase }
+  display: { fontFamily: Space Grotesk, fontWeight: 700, use: "the name, chapter headings, card names" }
+  name:    { fontSize: "min(15vw, 24vh, 15rem)", lineHeight: 0.86, letterSpacing: -0.04em }
+  h2:      { fontSize: "clamp(2.75rem, 7vw, 6.25rem)", fontWeight: 600, lineHeight: 0.92, letterSpacing: -0.045em }
+  body:    { fontFamily: Inter, fontSize: 1.0625rem, lineHeight: 1.6 }
+  mono:    { fontFamily: JetBrains Mono, use: "terminal, tags, corner labels, palette hints" }
 
 rounded:
-  chip: 9999px
   button: 9999px
-  input: 10px
-  card: 18px
-  window: 16px
-  band: 0px
-
-spacing:
-  gutter: "clamp(20px, 4vw, 64px)"
-  section: "clamp(96px, 12vw, 176px)"
-  stack-sm: 12px
-  stack-md: 24px
-  stack-lg: 48px
+  chip: 9999px
+  card: 22px
+  window: 18px
 ---
 
-## Overview
+## Chapters
 
-The page is a sequence of chapters. Each one switches the whole field colour at full width, and that switch is
-the only divider: no rules or wave shapes between sections.
+Each chapter sets `data-field`. Without JavaScript it paints its own field. With JavaScript, fixed layers crossfade
+by opacity and the text tokens (`--ink`, `--ink-soft`, `--ink-mute`, `--line`, `--surface`, `--accent`, `--link`,
+`--focus`, `--glow`) follow the active field, so text at a chapter edge always matches the colour behind it.
 
-| Chapter  | Field        | Purpose |
-|----------|--------------|---------|
-| Hero     | canvas       | The huge name, the one-line pitch, two buttons and the live terminal |
-| Projects | canvas + blue glow | Five live projects as a pinned sideways showcase, then "Also built" |
-| About    | paper        | The player card: who, what, studying, looking for, Loadout, stats |
-| Skills   | blue         | A slow marquee of skill chips |
-| Contact  | canvas       | "Let's talk", the email, profiles |
-| Footer   | canvas       | Giant wordmark, credit line, Back to top |
+| Chapter | Field | What it holds |
+|---|---|---|
+| Hero | blue | Stacked name, monogram circle, line, status pill, three buttons, IST clock, chips |
+| Terminal | navy | The terminal window with a turning gradient border |
+| Projects | navy | Pinned sideways showcase (wide screens) or swipe row, then "Also built" |
+| About | paper | Player card with Graduating 2029, Loadout chips and the stats strip |
+| Experience | paper | Timeline of the internship and the training |
+| Certificates | paper | One ticket-style certificate card |
+| Skills | lavender | The 20 skills as chips, then the skills and project-names marquee |
+| Resume | blue | Resume on request by email |
+| Contact | blue | "Let's talk", the email as text and link, LinkedIn, GitHub |
+| Footer | navy | Giant "Galvin G" wordmark that rises in, credits, Back to top |
 
-## Colour
+## Colour rules
 
-- One chromatic colour: blue. `blue` (#0070d1) fills buttons and the skills chapter and is the link colour on white.
-  `blue-bright` (#2f8cff) is for light on black: glows, focus rings, terminal prompt, links on black.
-- `status` amber is used once, for the small "available for internships" dot. Nothing else is warm.
+- White on #1f3bff is about 6.7:1. Ice and pink on blue fail contrast for small text, so they are highlights and
+  huge display type only.
+- Cards, the terminal, the player card and the palette carry their own surfaces and inks, so they read on any field.
 - No green or lime anywhere.
-- Body text on black is white at 72%; on white it is black at 72%. Both pass WCAG AA at body size.
-
-## Type
-
-- Inter (variable, 300 to 700) for display and text. Display at weight 300 with very tight tracking; the name in
-  the hero is the largest thing on the page.
-- JetBrains Mono for the terminal, tech tags, small labels and the command palette hints.
-- Both self-hosted from Google Fonts files (latin subset, SIL OFL). Both replace proprietary faces in the references.
-- No serif display type.
-
-## Depth and texture
-
-- Soft radial blue glows behind the hero and behind the project cards (CSS radial gradients, a mesh of three).
-- A faint grain overlay from an inline SVG turbulence filter at low opacity.
-- Cards: `canvas-raised` with a 1px `hairline-dark` border, 18px radius. They lift and gain a faint blue glow on hover.
-- Shadows only on raised, interactive things (cards, the terminal window, buttons on hover).
 
 ## Components
 
-- **Primary button:** filled `blue` pill, white label, 48px tall; hover lifts 2px with a faint blue glow; pressed
-  drops to `blue-pressed`.
-- **Secondary button:** outlined pill, 1px border at 24% of the text colour; hover fills faintly.
-- **Chip:** small pill in mono or Inter, translucent fill, 1px hairline.
-- **Terminal window:** title bar with three dots and a mono title, `canvas-sunk` body, mono text, prompt in `blue-bright`.
-- **Project card:** screenshot in a browser frame at the top, name, one line, tags, Live + Code buttons.
-- **Player card:** white chapter, `paper-soft` card with a mono header strip, facts list, Loadout chips, stats.
-- **Command palette:** native dialog, `canvas-raised`, search input and a list of jump targets.
+- **Buttons:** pills. Filled primary (`--accent` with `--accent-ink`), outlined secondary. Hover lifts 3px and fades
+  in a glow layer (opacity, never an animated shadow). Magnetic under a mouse.
+- **Monogram circle:** a "G" on a white-ice-pink radial fill, a conic-gradient ring that turns, a gentle float and a
+  pointer tilt. Swapping in a photo is one line (see README).
+- **Terminal window:** dots, mono title, mono body, prompt and links in the terminal accent (ice, or pink after `theme`).
+- **Project card:** browser-framed screenshot, number, name, one line, tags, Live and Code buttons; tilt and a border
+  glow that follows the cursor.
 
 ## Motion
 
-Transform and opacity only. Every effect has a reduced-motion fallback (no movement, content shown at once).
+Transform and opacity only, and nothing moves under reduced motion. `html.lite` (phones, touch, 4 or fewer cores,
+reduced motion) drops the spotlight, the floating chips, the card edge glow and the aurora drift.
 
-- Terminal boot typing (printed instantly under reduced motion).
-- Section entrances: heading, then text, then media, staggered by 80 to 120ms.
-- Pinned sideways project scroll on wide screens with a fine pointer; a native swipe list on phones and under
-  reduced motion.
-- 3D tilt on project cards under a mouse.
-- Magnetic buttons and a blue spotlight that follows the cursor (desktop mouse only).
-- Scroll-progress bar at the top; skills marquee (paused on hover, focus and reduced motion).
-
-## Responsive
-
-- Wide (1100px and up): pinned project showcase, terminal beside or below the name.
-- Tablet (700 to 1099px): projects as a swipe row; everything else single column.
-- Phone (under 700px): terminal fits the width, chips are the main way in, the keyboard is never forced open.
-  Inputs are at least 16px so iOS does not zoom.
+- Name letters rise in, staggered, in CSS (they never start hidden); the gradient layer fades in, then crossfades
+  with a second gradient.
+- Chapter fields crossfade as each chapter's top passes the middle of the screen.
+- Entrances, count-ups, marquee, footer wordmark rise, scroll-progress bar, cursor spotlight.
 
 ## Do and don't
 
-- Do let the screenshots and the name do the work. Keep copy short and true.
-- Do use one blue. Do keep every full-bleed band square-edged.
-- Don't use another brand's names, logos, fonts or copy.
-- Don't add particles, WebGL, serif display type, green, skill bars or percentages.
+- Do keep copy short and true; describe projects by what they do.
+- Don't add particles, WebGL, skill levels, percentages, "verified" badges or invented numbers.

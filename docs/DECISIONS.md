@@ -18,3 +18,16 @@
 - Copy says the projects are built with AI coding tools; Galvin decides what to build, tests, fixes and deploys.
 - No `og:image`: Open Graph needs an absolute URL, and the GitHub Pages address isn't known yet.
 - Stats are only the four real figures: 5 live projects, 7 deployed, year 2, internship from summer 2027 or sooner.
+
+## v2 (branch `v2`, 2026-12-16)
+
+- The restyle's black / white / blue direction gives way to saturated chapters: electric blue (#1f3bff to #0a14b8) for the hero, resume and contact; deep navy (#0a0e2a) for the terminal, projects and footer; off-white (#f4f3ef) for About, Experience and Certificates; lavender (#a98bdc on #14112b) for Skills. Pink (#ff5fa2) and ice (#7cc4ff) are highlights only, never small text on blue (they fail contrast there). No green.
+- Fonts: Space Grotesk for display and the name, Inter for text, JetBrains Mono for labels and the terminal, all self-hosted.
+- Chapter fields: without JS every chapter paints its own colour. With JS, main.js adds `.fields-on`; fixed layers crossfade by opacity and the text tokens follow `html[data-field]`, so text at a chapter edge matches the colour behind it. Cards, the terminal, the player card and the palette keep their own surfaces.
+- Animation is transform and opacity only. Button glows fade a separate layer in rather than animating `box-shadow`.
+- `html.lite`, set in the head before first paint, is the lighter set for phones and touch screens, devices with 4 or fewer cores and reduced motion: no spotlight, no floating chips, a still aurora.
+- The GitHub avatar is a drawn character, not a photo of the owner, so the hero circle shows a "G" monogram. Swapping in `assets/galvin.jpg` is one line (see README).
+- There is no `assets/resume.pdf`, so every Resume button opens an email with the subject "Resume request" and the section says the resume is available on request.
+- The name in the hero and JSON-LD is now the full name, Galvin G Godsberry. JSON-LD adds the Empower Software Hub internship (June 6 to July 6, 2026) as a past role and the 20 listed skills.
+- Styles stay in four files: `styles.css` (tokens, fields, base, top bar, projects, palette, footer), `hero.css`, `sections.css` and `motion.css`. Lighthouse mobile scores 96 with the four small stylesheets, so merging them would buy nothing.
+- The four skills the About copy names as "studying now" (Python, C, Java, DSA) are filled chips with a key. That marks what he is studying, not a skill level.
