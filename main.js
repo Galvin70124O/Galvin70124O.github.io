@@ -9,6 +9,7 @@
   // The sideways pin needs room and a mouse wheel or trackpad; phones and tablets keep the swipe row.
   const pinQuery = window.matchMedia('(min-width: 1100px) and (min-height: 640px) and (hover: hover) and (pointer: fine)');
   const COUNT_MS = 1400;
+  const CARD_TOP = 72; // px from the top of the screen to an unpinned card after a jump: clears the fixed top bar
   const lite = root.classList.contains('lite'); // set in the head: phones, touch, 4 or fewer cores, reduced motion
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
@@ -141,9 +142,12 @@
       window.scrollTo({ top: scrollTopForCard(el), behavior: scrollBehavior() });
     } else if (el.classList.contains('card')) {
       el.scrollIntoView({ behavior: scrollBehavior(), block: 'center', inline: 'start' });
-    } else if (showcase.pinned && el.contains(showcase.el)) {
-      // Heading plus a whole card is taller than a laptop screen, so land on the pinned cards (read fresh: the terminal grows).
-      window.scrollTo({ top: showcase.el.getBoundingClientRect().top + window.scrollY, behavior: scrollBehavior() });
+    } else if (pinQuery.matches && el.contains(showcase.el)) {
+      // Heading plus a whole card is taller than a laptop screen, so land on the cards (read fresh: the terminal grows).
+      // Pinned, the panel centres the card below the top bar; unpinned (reduced motion), the first card goes just under it.
+      const first = showcase.pinned ? showcase.el : showcase.track.querySelector('.card') || showcase.el;
+      const offset = showcase.pinned ? 0 : CARD_TOP;
+      window.scrollTo({ top: first.getBoundingClientRect().top + window.scrollY - offset, behavior: scrollBehavior() });
     } else {
       el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }

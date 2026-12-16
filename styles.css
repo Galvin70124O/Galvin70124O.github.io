@@ -450,7 +450,11 @@ html:not(.js) .js-only { display: none; }
   padding-block: 0;
   will-change: transform;
 }
-/* Cap the width by the screen height too, so a whole card (16:10 shot + text) fits on a short laptop screen. */
+/* Cap the width by the screen height too, so a whole card (16:10 shot + text) fits on a short laptop screen.
+   The media query matches pinQuery in main.js, so the unpinned row under reduced motion gets the same cap. */
+@media (min-width: 1100px) and (min-height: 640px) and (hover: hover) and (pointer: fine) {
+  .card { flex-basis: min(620px, calc(160vh - 680px)); }
+}
 .showcase.is-pinned .card { flex-basis: min(44vw, 640px, calc(160vh - 680px)); }
 
 .also { padding: clamp(56px, 8vw, 112px) var(--gutter) var(--section); }

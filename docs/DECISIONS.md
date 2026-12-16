@@ -31,7 +31,7 @@
 - The name in the hero and JSON-LD is now the full name, Galvin G Godsberry. JSON-LD adds the Empower Software Hub internship (June 6 to July 6, 2026) as a past role and the 20 listed skills.
 - Styles stay in four files: `styles.css` (tokens, fields, base, top bar, projects, palette, footer), `hero.css`, `sections.css` and `motion.css`. Lighthouse mobile scores 96 with the four small stylesheets, so merging them would buy nothing.
 - The four skills the About copy names as "studying now" (Python, C, Java, DSA) are filled chips with a key. That marks what he is studying, not a skill level.
-- On a wide screen with a mouse, "View projects" (and the Projects link and palette entry) land on the pinned cards, not the section heading. The heading plus a whole card is taller than a 768px laptop screen; screen readers still start at the heading.
+- On a wide screen with a mouse, "View projects" (and the Projects link and palette entry) land on the pinned cards, not the section heading. The heading plus a whole card is taller than a 768px laptop screen; screen readers still start at the heading. With reduced motion the row stays unpinned, its cards get the same height cap, and the jump puts the first card just under the top bar.
 - The pinned showcase keeps a 1:1 scroll-to-sideways ratio. A shorter pin would change the length that sets the page height, the card position and every jump to a card.
 - The hero chips sit outside the ring and its halo (three in the gap left of the circle, two above it) and are hidden under 1000px wide. `.taste-skill/v2/chips_test.py` checks the geometry from 1000px to 2560px.
 - JSON-LD keeps the internship under `worksFor` as an `EmployeeRole` with its `endDate`, which is schema.org's way of stating a past role.
