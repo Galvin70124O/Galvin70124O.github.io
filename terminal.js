@@ -1,4 +1,4 @@
-// The hero terminal: a short typed boot, then real commands. The boot text is already in the HTML, so a reader
+// The terminal chapter: a short typed boot, then real commands. The boot text is already in the HTML, so a reader
 // without script (or a screen reader) gets the same facts; the typing is a visual copy hidden from assistive tech.
 (() => {
   'use strict';
@@ -8,38 +8,58 @@
   const log = document.getElementById('term-log');
   const form = document.getElementById('term-form');
   const input = document.getElementById('term-input');
-  if (!body || !boot || !log || !form || !input) return;
+  const term = body?.closest('.term');
+  if (!body || !boot || !log || !form || !input || !term) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PROMPT = 'galvin@portfolio ~ %';
   const EMAIL = 'galvin.g.godsberry@gmail.com';
+  const RESUME_MAILTO = `mailto:${EMAIL}?subject=Resume%20request`;
   const GITHUB = 'https://github.com/Galvin70124O';
   const LINKEDIN = 'https://www.linkedin.com/in/galvin-g-53778b3a1/';
   const TYPE_MS = 70;
   const LINE_MS = 140;
   const HIRE_SCROLL_MS = 1100;
 
-  // Project facts come from the cards in the page, so the terminal can never drift from them.
+  // Facts come from the page itself (project cards, timeline, certificate, skill chips), so the terminal can never
+  // drift from what the sections say.
+  const text = (root, selector) => root.querySelector(selector)?.textContent.trim() || '';
   const projects = [...document.querySelectorAll('.card[data-slug]')].map((card) => ({
     slug: card.dataset.slug,
     id: card.id,
     live: card.dataset.live,
-    name: card.querySelector('.card__name').textContent.trim(),
+    name: text(card, '.card__name'),
   }));
+  const roles = [...document.querySelectorAll('.xp')].map((xp) => ({
+    role: text(xp, '.xp__role'),
+    org: text(xp, '.xp__org'),
+    when: text(xp, '.xp__when').replace(/\s+/g, ' '),
+    what: text(xp, '.xp__text'),
+  }));
+  const certificates = [...document.querySelectorAll('.cert')].map((cert) => ({
+    title: text(cert, '.cert__title'),
+    issuer: text(cert, '.cert__issuer'),
+    meta: text(cert, '.cert__meta'),
+  }));
+  const skills = [...document.querySelectorAll('.skills__list li')].map((li) => li.textContent.trim());
 
   const HELP = [
     ['help', 'list these commands'],
     ['about', 'who I am'],
     ['projects', 'my five live projects'],
+    ['experience', 'internship and training'],
+    ['certificates', 'what I have completed'],
     ['skills', 'what I work with'],
+    ['resume', 'how to get my resume'],
     ['contact', 'how to reach me'],
     ['open <name>', 'open a project live, e.g. open fairsplit'],
     ['github', 'open my GitHub'],
     ['linkedin', 'open my LinkedIn'],
-    ['theme', 'switch the accent between blue and white'],
+    ['theme', 'switch the terminal accent between ice and pink'],
     ['clear', 'clear the screen'],
   ];
-  const NAMES = ['help', 'about', 'projects', 'skills', 'contact', 'open ', 'github', 'linkedin', 'theme', 'clear', 'sudo hire galvin'];
+  const NAMES = ['help', 'about', 'projects', 'experience', 'certificates', 'skills', 'resume', 'contact', 'open ', 'github',
+    'linkedin', 'theme', 'clear', 'sudo hire galvin'];
 
   // ---------- output ----------
   // A part is a string, or { text, href } for a link, or { text, b: true } for bold. Always textContent, never HTML.
@@ -53,7 +73,7 @@
         const a = document.createElement('a');
         a.href = part.href;
         a.textContent = part.text;
-        if (!part.href.startsWith('#')) {
+        if (/^https?:/.test(part.href)) { // mailto: and #section links stay in this tab
           a.target = '_blank';
           a.rel = 'noopener';
         }
@@ -92,7 +112,8 @@
       print('Tip: Ctrl+K (or Cmd+K) jumps anywhere on the page.', 'term__muted');
     },
     about() {
-      print([{ text: 'Galvin G', b: true }, '. CSE, 2nd year, Meenakshi Sundararajan Engineering College, Chennai.']);
+      print([{ text: 'Galvin G Godsberry', b: true }, '. CSE, 2nd year, Meenakshi Sundararajan Engineering College, Chennai.']);
+      print('Graduating 2029.');
       print('I decide what to build, then test, fix and deploy it.');
       print('Studying Python, C, Java and DSA.');
       print('Looking for a software internship, now or summer 2027.');
@@ -103,9 +124,29 @@
       projects.forEach((p) => print([{ text: p.slug.padEnd(width), b: true }, { text: p.name, href: `#${p.id}` }]));
       print('Run open <name> to launch one. Free hosting: the first load can take up to a minute.', 'term__muted');
     },
+    experience() {
+      roles.forEach((r) => {
+        print([{ text: r.role, b: true }, `, ${r.org}`]);
+        print(r.when, 'term__muted');
+        print(r.what);
+      });
+      print([{ text: 'See the timeline', href: '#experience' }]);
+    },
+    certificates() {
+      certificates.forEach((c) => {
+        print({ text: c.title, b: true });
+        print(`${c.issuer}. ${c.meta}.`, 'term__muted');
+      });
+      print([{ text: 'See the certificate', href: '#certificates' }]);
+    },
     skills() {
-      print('Python  Java  C  SQL  Git  GitHub  HTML  CSS  Data analysis');
-      print('Studying now: Python, C, Java, DSA.', 'term__muted');
+      print(skills.map((s) => s.replace(/ /g, ' ')).join('  ')); // no-break space keeps "VS Code" on one line
+      print([{ text: 'See them all', href: '#skills' }]);
+    },
+    resume() {
+      print('My resume is available on request. Ask, and I will email it to you.');
+      print(['email   ', { text: EMAIL, href: RESUME_MAILTO }, ' (subject: Resume request)']);
+      print([{ text: 'Go to the Resume section', href: '#resume' }]);
     },
     contact() {
       print(['email     ', { text: EMAIL, href: `mailto:${EMAIL}` }]);
@@ -135,10 +176,9 @@
       print(['Opening LinkedIn. ', { text: LINKEDIN, href: LINKEDIN }], 'term__ok');
     },
     theme() {
-      const root = document.documentElement;
-      const next = root.dataset.accent === 'white' ? 'blue' : 'white';
-      if (next === 'blue') delete root.dataset.accent;
-      else root.dataset.accent = 'white';
+      // The terminal's own accent (prompt, caret, links, chips): ice by default, pink after theme. See .term[data-accent].
+      const next = term.dataset.accent === 'pink' ? 'ice' : 'pink';
+      term.dataset.accent = next;
       print(`Accent set to ${next}. Run theme again to switch back.`, 'term__ok');
     },
     clear() {

@@ -9,6 +9,7 @@
   // The sideways pin needs room and a mouse wheel or trackpad; phones and tablets keep the swipe row.
   const pinQuery = window.matchMedia('(min-width: 1100px) and (min-height: 640px) and (hover: hover) and (pointer: fine)');
   const COUNT_MS = 1400;
+  const lite = root.classList.contains('lite'); // set in the head: phones, touch, 4 or fewer cores, reduced motion
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
 
@@ -44,13 +45,14 @@
       };
       requestAnimationFrame(step);
     };
+    // Start as the number enters, so its final value is not on screen first and then reset.
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         run(entry.target);
         io.unobserve(entry.target);
       }
-    }, { threshold: 0.6 });
+    }, { threshold: 0 });
     items.forEach((el) => io.observe(el));
   }
 
@@ -158,17 +160,24 @@
     });
   }
 
-  // ---------- pointer effects: card tilt, magnetic buttons, spotlight (mouse only, motion allowed) ----------
-  function initTilt() {
+  // ---------- pointer effects: card tilt and edge glow, magnetic buttons, spotlight (mouse only, motion allowed) ----------
+  // withEdge: a glow blob (.card__edge i, masked to the border ring in motion.css) follows the pointer by transform.
+  function initTilt(withEdge) {
+    if (withEdge) root.classList.add('edge-on');
     document.querySelectorAll('.card').forEach((card) => {
+      const glow = withEdge ? card.querySelector('.card__edge i') : null;
       card.addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse') return;
+        // Reads before writes. The rect is the tilted outline, so the fractions are close enough for the glow.
         const rect = card.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - 0.5;
-        const py = (event.clientY - rect.top) / rect.height - 0.5;
+        const width = card.offsetWidth;
+        const height = card.offsetHeight;
+        const px = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        const py = clamp((event.clientY - rect.top) / rect.height, 0, 1);
         card.classList.add('is-tilting');
-        card.style.setProperty('--ry', `${(px * 7).toFixed(2)}deg`);
-        card.style.setProperty('--rx', `${(-py * 5).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+        if (glow) glow.style.transform = `translate3d(${(px * width).toFixed(1)}px, ${(py * height).toFixed(1)}px, 0)`;
       });
       card.addEventListener('pointerleave', () => {
         card.classList.remove('is-tilting');
@@ -219,19 +228,64 @@
     root.addEventListener('pointerleave', () => light.classList.remove('is-on'));
   }
 
-  // ---------- scroll: progress bar and the pinned track share one frame ----------
+  // ---------- chapter fields: one fixed field behind the page, set by the chapter at the switch line ----------
+  // A chapter takes over once its top passes the middle of the screen. Over the last half screen of scroll the line
+  // slides down to the bottom edge, so a footer too short to reach the middle still takes over before the page ends.
+  const chapters = [...document.querySelectorAll('main > [data-field], body > footer[data-field]')];
+
+  function activeField(vh, scrollLeft) {
+    const line = vh - Math.min(scrollLeft, vh / 2);
+    let field = chapters[0].dataset.field;
+    for (const chapter of chapters) {
+      if (chapter.getBoundingClientRect().top > line) break; // chapters are in page order
+      field = chapter.dataset.field;
+    }
+    return field;
+  }
+
+  // ---------- footer wordmark: rises out of its own bottom edge (clipped in motion.css) as it comes in ----------
+  const mark = document.querySelector('.footer__mark');
+  const markWord = mark && mark.firstElementChild;
+  const MARK_START = 110; // % of its own height below the clip edge, so no letter top shows before it starts
+
+  // 0 while the wordmark's bottom edge is below the screen; 1 once it has risen 3/4 of its height, or the page ends.
+  function markTransform(box, vh, scrollLeft) {
+    const risen = vh - box.bottom;
+    const span = Math.min(box.height * 0.75, risen + scrollLeft);
+    const t = span > 0 ? clamp(risen / span, 0, 1) : 1;
+    return `translate3d(0, ${(MARK_START * (1 - t) ** 2).toFixed(1)}%, 0)`;
+  }
+
+  // ---------- scroll: progress bar, field, wordmark and the pinned track share one frame ----------
   function initScroll() {
     const bar = document.querySelector('.progress span');
     let frame = 0;
+    let markLast = '';
     const paint = () => {
       frame = 0;
-      const max = root.scrollHeight - window.innerHeight;
+      // All reads first, then the writes, so the frame never forces a second layout.
+      const vh = window.innerHeight;
+      const max = root.scrollHeight - vh;
+      const scrollLeft = Math.max(0, max - window.scrollY);
+      const field = chapters.length ? activeField(vh, scrollLeft) : '';
+      const rise = markWord && !reduceMotion.matches ? markTransform(mark.getBoundingClientRect(), vh, scrollLeft) : '';
+
       if (bar) bar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1) : 0})`;
+      if (field && root.dataset.field !== field) root.dataset.field = field;
+      // The field is set before .fields shows its layers, so the first field appears at once instead of fading in.
+      if (field && !root.classList.contains('fields-on')) root.classList.add('fields-on');
+      if (markWord && rise !== markLast) {
+        markWord.style.transform = rise;
+        markLast = rise;
+      }
       paintShowcase();
     };
-    window.addEventListener('scroll', () => {
+    const request = () => {
       if (!frame) frame = requestAnimationFrame(paint);
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request); // the showcase height and images settle at load
     frame = requestAnimationFrame(paint); // first paint in a frame, so it does not force a layout during startup
   }
 
@@ -380,8 +434,8 @@
   initScroll();
   initCopyEmail();
   if (finePointer.matches && !reduceMotion.matches) {
-    initTilt();
+    initTilt(!lite);
     initMagnetic();
-    initSpotlight();
+    if (!lite) initSpotlight();
   }
 })();

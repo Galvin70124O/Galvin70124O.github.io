@@ -91,15 +91,17 @@
       <div class="hero__stage">
         <h1 class="hero__name" id="hero-title">
           <span class="sr-only">Galvin G Godsberry</span>
-          <span class="name__line" aria-hidden="true"><span style="--i:0">G</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">V</span><span style="--i:4">I</span><span style="--i:5">N</span><span class="name__space"> </span><span style="--i:6">G</span></span>
-          <span class="name__line" aria-hidden="true"><span style="--i:7">G</span><span style="--i:8">O</span><span style="--i:9">D</span><span style="--i:10">S</span><span style="--i:11">B</span><span style="--i:12">E</span><span style="--i:13">R</span><span style="--i:14">R</span><span style="--i:15">Y</span></span>
+          <span class="name__line" aria-hidden="true" data-text="GALVIN G"><span style="--i:0">G</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">V</span><span style="--i:4">I</span><span style="--i:5">N</span><span class="name__space"> </span><span style="--i:6">G</span></span>
+          <span class="name__line" aria-hidden="true" data-text="GODSBERRY"><span style="--i:7">G</span><span style="--i:8">O</span><span style="--i:9">D</span><span style="--i:10">S</span><span style="--i:11">B</span><span style="--i:12">E</span><span style="--i:13">R</span><span style="--i:14">R</span><span style="--i:15">Y</span></span>
         </h1>
 
         <div class="avatar" data-avatar>
-          <span class="avatar__ring" aria-hidden="true"></span>
-          <!-- Monogram until a real photo arrives. To use one: save it as assets/galvin.jpg and replace the next line with
-               <img class="avatar__img" src="assets/galvin.jpg" alt="Galvin G" width="460" height="460" fetchpriority="high"> -->
-          <span class="avatar__mono" aria-hidden="true">G</span>
+          <span class="avatar__tilt">
+            <span class="avatar__ring" aria-hidden="true"></span>
+            <!-- Monogram until a real photo arrives. To use one: save it as assets/galvin.jpg and replace the next line with
+                 <img class="avatar__img" src="assets/galvin.jpg" alt="Galvin G" width="460" height="460" fetchpriority="high"> -->
+            <span class="avatar__mono" aria-hidden="true">G</span>
+          </span>
           <ul class="hero__chips" aria-hidden="true">
             <li style="--c:0">Python</li><li style="--c:1">Java</li><li style="--c:2">SQL</li><li style="--c:3">Flask</li><li style="--c:4">Git</li>
           </ul>
@@ -107,7 +109,7 @@
       </div>
 
       <div class="hero__intro">
-        <p class="hero__lead">2nd-year CSE student. I build and deploy web apps.</p>
+        <p class="hero__lead">2nd-year CSE student. <br>I build and deploy web apps.</p>
         <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to internships: now or summer 2027</p>
         <p class="hero__actions">
           <a class="btn btn--primary" href="#projects" data-magnetic>View projects</a>
@@ -347,9 +349,17 @@
       </div>
       <ul class="certs__list">
         <li class="cert" data-reveal style="--i:1">
-          <h3 class="cert__title">AI at the Edge: Design, Train &amp; Deploy Smart Models</h3>
-          <p class="cert__issuer">eDiY Labs / PCI</p>
-          <p class="cert__meta">Internship-cum-Training, 24 hours</p>
+          <div class="cert__main">
+            <p class="cert__kind label" aria-hidden="true">Certificate</p>
+            <h3 class="cert__title">AI at the Edge: Design, Train &amp; Deploy Smart Models</h3>
+            <div>
+              <p class="cert__issuer">eDiY Labs / PCI</p>
+              <p class="cert__meta">Internship-cum-Training, 24 hours</p>
+            </div>
+          </div>
+          <div class="cert__stub" aria-hidden="true">
+            <span class="cert__seal"><span class="cert__hours">24</span><span class="cert__unit">hours</span></span>
+          </div>
         </li>
       </ul>
     </section>
@@ -359,9 +369,10 @@
         <h2 class="h2" id="skills-title" data-reveal>Skills</h2>
         <p class="head__intro" data-reveal style="--i:1">What I work with, and what I've shipped with it. Python, C, Java and DSA are what I'm studying now.</p>
       </div>
-      <ul class="skills__list" aria-label="Skills">
-        <li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Flask</li><li>Jinja2</li><li>MySQL</li><li>SQLite</li><li>SQL</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>DSA</li><li>OOP</li><li>DBMS</li>
+      <ul class="skills__list" aria-label="Skills" data-reveal style="--i:2">
+        <li class="is-now">Python</li><li class="is-now">C</li><li class="is-now">Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Flask</li><li>Jinja2</li><li>MySQL</li><li>SQLite</li><li>SQL</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Git</li><li>GitHub</li><li>VS Code</li><li class="is-now">DSA</li><li>OOP</li><li>DBMS</li>
       </ul>
+      <p class="skills__key" data-reveal style="--i:3"><span class="skills__swatch" aria-hidden="true"></span>Filled: studying now</p>
       <div class="marquee" data-reveal style="--i:2" tabindex="0" aria-label="Skills and projects, scrolling list. Hover or focus to pause.">
         <div class="marquee__track">
           <ul class="marquee__set">
@@ -375,18 +386,31 @@
     </section>
 
     <section class="resume" id="resume" data-field="blue" aria-labelledby="resume-title">
-      <div class="head">
-        <h2 class="h2" id="resume-title" data-reveal>Resume</h2>
-        <p class="head__intro" data-reveal style="--i:1">My resume is available on request. Ask, and I'll email it to you.</p>
+      <div class="resume__panel">
+        <div class="resume__copy">
+          <h2 class="h2" id="resume-title" data-reveal>Resume</h2>
+          <p class="resume__intro" data-reveal style="--i:1">My resume is available on request. Ask, and I'll email it to you.</p>
+          <p class="resume__actions" data-reveal style="--i:2">
+            <a class="btn btn--primary" href="mailto:galvin.g.godsberry@gmail.com?subject=Resume%20request" data-magnetic>Request resume by email</a>
+            <span class="resume__or">or write to <a class="link" href="mailto:galvin.g.godsberry@gmail.com?subject=Resume%20request">galvin.g.godsberry@gmail.com</a></span>
+          </p>
+        </div>
+        <div class="resume__doc" aria-hidden="true" data-reveal style="--i:3">
+          <div class="resume__float">
+            <span class="resume__sheet resume__sheet--back"></span>
+            <span class="resume__sheet resume__sheet--front"><i class="is-head"></i><i class="is-sub"></i><i></i><i class="is-short"></i><i></i><i class="is-gap"></i><i></i><i class="is-short"></i><i></i></span>
+            <span class="resume__tag">On request</span>
+          </div>
+        </div>
       </div>
-      <p class="resume__actions" data-reveal style="--i:2">
-        <a class="btn btn--primary" href="mailto:galvin.g.godsberry@gmail.com?subject=Resume%20request" data-magnetic>Request resume by email</a>
-        <span class="resume__or">or write to <a class="link" href="mailto:galvin.g.godsberry@gmail.com?subject=Resume%20request">galvin.g.godsberry@gmail.com</a></span>
-      </p>
     </section>
     <!-- ===== end B ===== -->
 
     <section class="contact" id="contact" data-field="blue" aria-labelledby="contact-title">
+      <div class="contact__ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200" focusable="false"><path id="contact-ring-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#contact-ring-path" textLength="500" lengthAdjust="spacing">Open to internships &#183; now or summer 2027 &#183;</textPath></text></svg>
+        <span>@</span>
+      </div>
       <h2 class="contact__title" id="contact-title" tabindex="-1" data-reveal>Let's talk</h2>
       <p class="contact__lead" data-reveal style="--i:1">Hiring a software intern? Write to me.</p>
       <div class="email" data-reveal style="--i:2">

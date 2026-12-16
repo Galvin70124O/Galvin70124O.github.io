@@ -51,8 +51,9 @@
    transparent, the fixed .fields layers crossfade, and every token follows html[data-field], so text that is still
    on screen at a chapter edge always matches the colour behind it. Components with their own surface (project
    cards, the terminal, the player card, the palette) set their own colours and read on any field. */
+/* The hero paints its own blue in every mode, so it always keeps the blue tokens. */
 :root,
-:is(html:not(.fields-on) [data-field='blue'], html.fields-on[data-field='blue']) {
+:is(html:not(.fields-on) [data-field='blue'], html.fields-on[data-field='blue'], html.fields-on .hero) {
   --bg: var(--blue);
   --ink: #ffffff;
   --ink-soft: rgba(255, 255, 255, 0.9);
@@ -105,8 +106,9 @@
   --focus: var(--lav);
 }
 
-body [data-field] { background: var(--bg); color: var(--ink); }
-.fields-on body [data-field] { background: transparent; }
+/* :where() keeps these at zero specificity, so a chapter's own rule (e.g. .hero's gradient) always wins. */
+:where(body [data-field]) { background: var(--bg); color: var(--ink); }
+.fields-on :where(body [data-field]) { background: transparent; }
 
 .fields { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; }
 .fields-on .fields { display: block; }
@@ -150,7 +152,7 @@ kbd {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
 }
-::selection { background: var(--pink); color: #fff; }
+::selection { background: var(--pink); color: var(--navy); }
 
 :focus-visible {
   outline: 2px solid var(--focus);
