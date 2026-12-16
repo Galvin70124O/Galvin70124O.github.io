@@ -124,6 +124,8 @@ a { touch-action: manipulation; }
   display: inline-block; vertical-align: baseline;
   width: 0.72em; height: 0.72em; object-fit: cover;
   overflow: hidden; color: transparent; background: var(--wine);
+  /* The picture has a white ground; a flat wine frame of equal padding stops it reading as a pasted white box. */
+  padding: 0.035em;
 }
 .hero__lead, .hero__note { font-size: var(--fs-statement); line-height: 1.3; }
 .hero__lead { grid-column: 1 / span 6; max-width: 22em; }
