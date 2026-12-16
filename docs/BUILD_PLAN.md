@@ -26,4 +26,4 @@ Progress checklist for v3. Every item in the v3 brief is in scope; nothing outsi
 - [x] Lighthouse mobile 98/100/100/100, desktop 100/100/100/100
 - [x] External links; resume PDF opens; phone number 0 in the PDF, tree and history
 - [x] ai-code-auditor pass on the diff
-- [ ] Independent reviewer's verdict and fixes (REVIEW.md)
+- [x] Independent reviewer: NEEDS WORK, B+; its issues were owner choices, so nothing changed (REVIEW.md)
