@@ -1,6 +1,6 @@
 # Galvin G Godsberry, portfolio
 
-A one-page portfolio in colour chapters: an electric-blue hero with my name and a monogram circle, a terminal you can type into, my five live web projects, an About card, my experience and certificate, my skills, a resume request and how to reach me. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is.
+A one-page portfolio in colour chapters: an electric-blue hero with my name and a monogram circle, a terminal you can type into, my five live web projects, an About card, my experience and certificate, my skills, my resume as a PDF and how to reach me. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is.
 
 ## Run it locally
 
@@ -33,9 +33,9 @@ The circle in the hero shows a "G" monogram. To use a photo, save it as `assets/
 <img class="avatar__img" src="assets/galvin.jpg" alt="Galvin G" width="460" height="460" fetchpriority="high">
 ```
 
-## Adding a resume
+## Updating the resume
 
-There is no resume file yet, so the Resume buttons open an email with the subject "Resume request". To offer a download, save the PDF as `assets/resume.pdf`. Then, in `index.html`, change the Resume section's button to `<a class="btn btn--primary" href="assets/resume.pdf" download>Download resume</a>`, point the hero's Resume button at `assets/resume.pdf`, change the section's sentence about it being available on request, and update the `resume` command in `terminal.js`.
+The hero's Resume button, the Resume section's button and the terminal's `resume` command all download `assets/resume.pdf`, saved as `Galvin-G-Godsberry-Resume.pdf`. To update it, replace that file and keep the same name. It is public once pushed, so leave out anything you would not put on the site; the phone number stays off it.
 
 ## Editing the projects
 

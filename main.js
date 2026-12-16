@@ -141,6 +141,9 @@
       window.scrollTo({ top: scrollTopForCard(el), behavior: scrollBehavior() });
     } else if (el.classList.contains('card')) {
       el.scrollIntoView({ behavior: scrollBehavior(), block: 'center', inline: 'start' });
+    } else if (showcase.pinned && el.contains(showcase.el)) {
+      // Heading plus a whole card is taller than a laptop screen, so land on the pinned cards (read fresh: the terminal grows).
+      window.scrollTo({ top: showcase.el.getBoundingClientRect().top + window.scrollY, behavior: scrollBehavior() });
     } else {
       el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }

@@ -47,7 +47,7 @@ by opacity and the text tokens (`--ink`, `--ink-soft`, `--ink-mute`, `--line`, `
 | Experience | paper | Timeline of the internship and the training |
 | Certificates | paper | One ticket-style certificate card |
 | Skills | lavender | The 20 skills as chips, then the skills and project-names marquee |
-| Resume | blue | Resume on request by email |
+| Resume | blue | Download resume (PDF) button, the email as text |
 | Contact | blue | "Let's talk", the email as text and link, LinkedIn, GitHub |
 | Footer | navy | Giant "Galvin G" wordmark that rises in, credits, Back to top |
 

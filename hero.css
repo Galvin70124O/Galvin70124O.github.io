@@ -179,12 +179,13 @@
   font-weight: 500;
   white-space: nowrap;
 }
-/* Top and right arcs only, plus one low on the left that stays clear of line 1: none can reach the name. */
-.hero__chips li:nth-child(1) { top: -4%; left: -36%; }
-.hero__chips li:nth-child(2) { top: -17%; left: 36%; }
-.hero__chips li:nth-child(3) { top: 16%; right: -15%; }
-.hero__chips li:nth-child(4) { top: 60%; right: -11%; }
-.hero__chips li:nth-child(5) { bottom: 4%; left: -13%; }
+/* Outside the ring and its halo: three in the gap left of the circle, two above it (the right has only the gutter).
+   Checked by .taste-skill/v2/chips_test.py from 1000px to 2560px wide. */
+.hero__chips li:nth-child(1) { top: 4%; right: calc(100% + 10px); }
+.hero__chips li:nth-child(2) { top: -54px; left: 28%; }
+.hero__chips li:nth-child(3) { top: calc(-10% - 18px); right: -8px; }
+.hero__chips li:nth-child(4) { top: 46%; right: calc(100% + 26px); }
+.hero__chips li:nth-child(5) { top: 84%; right: calc(100% + 12px); }
 .lite .hero__chips { display: none; }
 
 /* ---------- line, status pill, buttons ---------- */
@@ -280,7 +281,7 @@
   .avatar { position: relative; right: auto; bottom: auto; order: -1; margin: 9px 0 calc(16px + 9px) 9px; }
   .status { gap: 8px; padding: 7px 12px 7px 11px; font-size: 0.8125rem; } /* one line at 360px and up */
 }
-/* Chips also stay off small and touch screens when JS (and so .lite) is off. */
-@media (max-width: 699px), (pointer: coarse) {
+/* Chips stay off touch screens and anything under 1000px, where the circle has no room around it (JS on or off). */
+@media (max-width: 999px), (pointer: coarse) {
   .hero__chips { display: none; }
 }

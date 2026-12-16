@@ -27,7 +27,11 @@
 - Animation is transform and opacity only. Button glows fade a separate layer in rather than animating `box-shadow`.
 - `html.lite`, set in the head before first paint, is the lighter set for phones and touch screens, devices with 4 or fewer cores and reduced motion: no spotlight, no floating chips, a still aurora.
 - The GitHub avatar is a drawn character, not a photo of the owner, so the hero circle shows a "G" monogram. Swapping in `assets/galvin.jpg` is one line (see README).
-- There is no `assets/resume.pdf`, so every Resume button opens an email with the subject "Resume request" and the section says the resume is available on request.
+- `assets/resume.pdf` is the owner's resume with the phone number left out (0 matches in its text, bytes and links). The hero button, the Resume section button and the terminal's `resume` command download it as `Galvin-G-Godsberry-Resume.pdf`; the command also prints the link in case the browser blocks the download.
 - The name in the hero and JSON-LD is now the full name, Galvin G Godsberry. JSON-LD adds the Empower Software Hub internship (June 6 to July 6, 2026) as a past role and the 20 listed skills.
 - Styles stay in four files: `styles.css` (tokens, fields, base, top bar, projects, palette, footer), `hero.css`, `sections.css` and `motion.css`. Lighthouse mobile scores 96 with the four small stylesheets, so merging them would buy nothing.
 - The four skills the About copy names as "studying now" (Python, C, Java, DSA) are filled chips with a key. That marks what he is studying, not a skill level.
+- On a wide screen with a mouse, "View projects" (and the Projects link and palette entry) land on the pinned cards, not the section heading. The heading plus a whole card is taller than a 768px laptop screen; screen readers still start at the heading.
+- The pinned showcase keeps a 1:1 scroll-to-sideways ratio. A shorter pin would change the length that sets the page height, the card position and every jump to a card.
+- The hero chips sit outside the ring and its halo (three in the gap left of the circle, two above it) and are hidden under 1000px wide. `.taste-skill/v2/chips_test.py` checks the geometry from 1000px to 2560px.
+- JSON-LD keeps the internship under `worksFor` as an `EmployeeRole` with its `endDate`, which is schema.org's way of stating a past role.

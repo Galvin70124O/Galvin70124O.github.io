@@ -263,6 +263,8 @@ html:not(.js) .term__body { height: auto; }
 
 /* ---------- experience: a timeline with a gradient rail ---------- */
 .experience, .certs { padding-bottom: clamp(48px, 6vw, 96px); }
+/* Tall enough that Skills stays below the field switch line (mid-screen) while Certificates is at the top. */
+.certs { min-height: 55svh; }
 .timeline {
   --when: 12.5rem; /* the date column */
   --node: 64px;    /* the rail column */
@@ -501,10 +503,10 @@ html:not(.js) .term__body { height: auto; }
   color: var(--ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 50px 100px -50px rgba(5, 10, 90, 0.8);
 }
-.resume__intro { margin-top: 20px; max-width: 34ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: var(--ink-soft); }
+.resume__intro { margin-top: 20px; max-width: 34ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: var(--ink-soft); text-wrap: pretty; }
 .resume__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
 .resume__or { color: var(--ink-soft); overflow-wrap: anywhere; }
-/* Decoration: two sheets, the front one with placeholder lines and an "on request" tag. */
+/* Decoration: two sheets, the front one with placeholder lines and a "PDF" tag. */
 .resume__doc { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 0.78; }
 .resume__float { position: absolute; inset: 0; }
 @media (prefers-reduced-motion: no-preference) {

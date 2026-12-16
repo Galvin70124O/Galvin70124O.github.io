@@ -321,6 +321,7 @@ html:not(.js) .js-only { display: none; }
   cursor: pointer;
 }
 .topbar__k span { margin-right: 4px; }
+.topbar__k kbd { font-size: 0.6875rem; } /* 11px, not 0.75em of the button's 13px */
 .topbar__k:hover { color: #fff; border-color: rgba(124, 196, 255, 0.6); }
 @media (max-width: 719px) {
   .topbar__nav a.is-wide { display: none; }
@@ -439,6 +440,7 @@ html:not(.js) .js-only { display: none; }
   position: sticky;
   top: 0;
   height: 100svh;
+  padding-top: 64px; /* the fixed top bar: cards centre in the space below it */
   display: flex;
   align-items: center;
 }

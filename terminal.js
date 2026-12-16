@@ -14,7 +14,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PROMPT = 'galvin@portfolio ~ %';
   const EMAIL = 'galvin.g.godsberry@gmail.com';
-  const RESUME_MAILTO = `mailto:${EMAIL}?subject=Resume%20request`;
+  const RESUME_PDF = 'assets/resume.pdf';
+  const RESUME_FILE = 'Galvin-G-Godsberry-Resume.pdf';
   const GITHUB = 'https://github.com/Galvin70124O';
   const LINKEDIN = 'https://www.linkedin.com/in/galvin-g-53778b3a1/';
   const TYPE_MS = 70;
@@ -50,7 +51,7 @@
     ['experience', 'internship and training'],
     ['certificates', 'what I have completed'],
     ['skills', 'what I work with'],
-    ['resume', 'how to get my resume'],
+    ['resume', 'download my resume (PDF)'],
     ['contact', 'how to reach me'],
     ['open <name>', 'open a project live, e.g. open fairsplit'],
     ['github', 'open my GitHub'],
@@ -73,6 +74,7 @@
         const a = document.createElement('a');
         a.href = part.href;
         a.textContent = part.text;
+        if (part.download) a.download = part.download;
         if (/^https?:/.test(part.href)) { // mailto: and #section links stay in this tab
           a.target = '_blank';
           a.rel = 'noopener';
@@ -144,8 +146,8 @@
       print([{ text: 'See them all', href: '#skills' }]);
     },
     resume() {
-      print('My resume is available on request. Ask, and I will email it to you.');
-      print(['email   ', { text: EMAIL, href: RESUME_MAILTO }, ' (subject: Resume request)']);
+      print(['Downloading ', { text: RESUME_FILE, href: RESUME_PDF, download: RESUME_FILE }, '. If it does not start, click the name.']);
+      log.lastElementChild.querySelector('a').click(); // runs from a key press or chip tap, so the browser allows it
       print([{ text: 'Go to the Resume section', href: '#resume' }]);
     },
     contact() {
