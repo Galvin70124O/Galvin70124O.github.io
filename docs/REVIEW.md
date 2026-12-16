@@ -19,7 +19,7 @@ Reality check, AI code audit and an independent review of the `v2` branch. Test 
 | Links in the shipped files | curl, following redirects | 13 return 200. FORAGE returns 303 (a Streamlit redirect) and loads in a real browser. LinkedIn returns 999, its block on scripts, so it is unverified |
 | Phone number | count of matches only, with the number split across two shell variables so it is never written down | 0 in the tree, 0 in `git log --all -p` |
 | Honesty and colour | grep | No "verified", TypeScript, Docker, Tailwind, Node.js, three.js, particles, green or lime on the page. No hex or rgba colour in the CSS is green |
-| JavaScript size | `cat *.js \| wc -c` | 36,159 bytes in total, under the 150 KB budget |
+| JavaScript size | `cat *.js \| wc -c` | 36,559 bytes in total, under the 150 KB budget |
 | Share image | PIL | `assets/og.png` is 1200x630 and 144,990 bytes |
 
 Local numbers come from `python -m http.server`, which sends no compression or cache headers, so GitHub Pages should score at least as well.
