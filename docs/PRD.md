@@ -13,4 +13,4 @@
 - no overflow, clipped text or unreadable contrast at 1440, 768 and 390 px;
 - Lighthouse 90+ in performance, accessibility, best practices and SEO.
 
-Style follows `DESIGN.md` in the project root. The taste-skill inspector's style bans (gradients, mono, shadows) do not apply to this direction; only real bugs it finds are fixed.
+Style follows `DESIGN.md` in the project root. From v3 the taste-skill inspector's style bans apply in full, except its rule against a cream and terracotta palette, which is the owner's brand.

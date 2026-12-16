@@ -1,6 +1,6 @@
 # Galvin G Godsberry, portfolio
 
-A one-page portfolio in colour chapters: an electric-blue hero with my name and a monogram circle, a terminal you can type into, my five live web projects, an About card, my experience and certificate, my skills, my resume as a PDF and how to reach me. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is.
+My one-page portfolio. It shows my name, my five live web apps with screenshots and links, my two internships, a short about, and how to reach me. The resume downloads as a PDF. It's plain HTML, CSS and JavaScript with no build step, so GitHub Pages serves it as it is.
 
 ## Run it locally
 
@@ -10,37 +10,27 @@ From this folder:
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` straight from the file system works too. If a browser refuses clipboard access there, "Copy email" selects the address instead, so Ctrl+C copies it.
+Then open http://localhost:8000. Opening `index.html` straight from the file system works too.
 
 ## Deploy to GitHub Pages
 
 The site is published from the `master` branch of `Galvin70124O.github.io`, at https://galvin70124o.github.io/. Push to `master` and Pages rebuilds in about a minute. Every path in the page is relative, so it also works from a sub-folder address.
 
-## What's in the page
+## How the page is built
 
-- Each section has a `data-field` colour: blue (hero, resume, contact), navy (terminal, projects, footer), off-white (About, Experience, Certificates) or lavender (Skills). Without JavaScript each section paints its own colour. With it, `main.js` crossfades fixed colour layers as you scroll and the text colours follow, so a chapter edge never puts dark text on a dark field.
-- The hero (`hero.css`, `hero.js`) has the stacked name, which rises in letter by letter in CSS alone, beside a monogram circle with a turning gradient ring. Under it are the status pill, three buttons, and a Chennai clock in IST.
-- The terminal (`terminal.js`) types a short `whoami` when the page loads, then takes commands: `help`, `about`, `projects`, `experience`, `certificates`, `skills`, `resume`, `contact`, `open <name>`, `github`, `linkedin`, `theme`, `clear`, and one `sudo` command. Up and Down go through earlier commands, and Tab completes a command or a project name. The chips under the prompt run the same commands, so on a phone you never need the keyboard. The boot text is in the HTML, so screen readers and visitors without JavaScript get the same facts.
-- Ctrl+K, or Cmd+K on a Mac, opens a command palette (`main.js`) that jumps to any section or project. It is a native `<dialog>`, so the browser handles Esc and focus.
-- On a wide screen with a mouse, the projects section pins and the five cards move sideways as you scroll; a card tilts and its border lights up under the cursor. On phones, tablets and with reduced motion the cards are a row you swipe. Each card has a real screenshot of the live app from `assets/projects/`.
-- The motion covers section entrances, the stats counting up, magnetic buttons, a cursor spotlight, the skills marquee, the footer wordmark rising in, and a scroll-progress bar, all animated with transform and opacity only. Phones, touch screens, devices with 4 or fewer CPU cores and reduced motion get a lighter set (`html.lite`): no spotlight, no floating chips and a still aurora. With reduced motion, everything appears at once and nothing moves.
+- Five parts, each a solid field of colour with a hard edge: coral hero, cream projects, wine experience, cream about, coral contact, then a wine footer. `DESIGN.md` has the colours, sizes and rules.
+- The name is set in Bricolage Grotesque (`assets/fonts/`), with my GitHub picture between "Galvin" and "G". Everything else uses the system font.
+- Each project is an `<article class="project">` in `index.html`. The class `project--img-right`, `project--img-left` or `project--wide` decides where the screenshot goes. Screenshots live in `assets/projects/` at 1400 and 700 pixels wide.
+- `styles.css` holds all the styles. `main.js` (23 lines) fades and lifts each section's parts in as you scroll to them. It only hides parts that start below the first screen, so without JavaScript nothing is hidden. With reduced motion turned on nothing moves.
 
-## Adding a photo
+## Changing the picture
 
-The circle in the hero shows a "G" monogram. To use a photo, save it as `assets/galvin.jpg` (square, about 460 px), then in `index.html` replace the line `<span class="avatar__mono" aria-hidden="true">G</span>` with:
-
-```
-<img class="avatar__img" src="assets/galvin.jpg" alt="Galvin G" width="460" height="460" fetchpriority="high">
-```
+The hero picture is `assets/galvin.jpg`, my GitHub profile picture at 460 x 460. To use another one, save a square JPEG under 60 KB with the same name.
 
 ## Updating the resume
 
-The hero's Resume button, the Resume section's button and the terminal's `resume` command all download `assets/resume.pdf`, saved as `Galvin-G-Godsberry-Resume.pdf`. To update it, replace that file and keep the same name. It is public once pushed, so leave out anything you would not put on the site; the phone number stays off it.
-
-## Editing the projects
-
-Each project is one `<li class="card">` in `index.html`. The terminal and the palette read the project list from those cards (`data-slug`, `data-live` and the card's heading), so adding or renaming a card updates both.
+The Resume button in the hero and the "Download resume" button in Contact both download `assets/resume.pdf`, saved as `Galvin-G-Godsberry-Resume.pdf`. To update it, replace that file and keep the name. Anything in it is public once it's pushed, so leave out what shouldn't be on the site; the phone number stays off it.
 
 ## Licences
 
-Space Grotesk, Inter and JetBrains Mono are under the SIL Open Font License; the licence texts are in `assets/fonts/`. The project screenshots are of my own apps.
+Bricolage Grotesque is under the SIL Open Font License; the licence text is in `assets/fonts/`. The project screenshots are of my own apps.

@@ -35,3 +35,20 @@
 - The pinned showcase keeps a 1:1 scroll-to-sideways ratio. A shorter pin would change the length that sets the page height, the card position and every jump to a card.
 - The hero chips sit outside the ring and its halo (three in the gap left of the circle, two above it) and are hidden under 1000px wide. `.taste-skill/v2/chips_test.py` checks the geometry from 1000px to 2560px.
 - JSON-LD keeps the internship under `worksFor` as an `EmployeeRole` with its `endDate`, which is schema.org's way of stating a past role.
+
+## v3 (branch `v3`, 2026-12-16)
+
+- v2's blue gradient, glass bar, chips, pills, glowing terminal and mono labels read as generic AI-made design. v3 is flat: coral, cream and wine fields with hard edges, one display face, the system face for text. `DESIGN.md` is rewritten as the v3 source of truth.
+- Direction from the design-taste-frontend draw with `--keep palette,type` (seed 274023962, sector personal-portfolio): **name as monument**. It fits "five live apps you can click" because the name does the introducing in one huge line, which leaves every other part of the page free to show the apps big. The three directions dealt first (split stage, contact sheet, quiet instrument) did not fit the fixed five-part page.
+- Section redraws: projects use the "loose scatter" blueprint (each app a big screenshot at its own width and side); Experience uses "statement table pushed right"; About uses "side facts, wide paragraph", with the heading in its left column because every section needs one. Contact uses "email as display type" plus the heading, links and button the brief asks for.
+- The direction's signature move was a clip-path shutter reveal. The brief allows only transform and opacity, so entrances rise and fade instead. The skill's extra "live thing" and scroll scenes are not built: the brief lists everything in scope, and the five live apps are the thing to try.
+- The palette is the owner's. The inspector's "cream with terracotta" rule is allowed for this site only.
+- Wine on coral is 4.34:1, under 4.5, so every line of text on coral is 24px or larger (large text needs 3:1). The bar has its own wine strip so its 18px links pass; that is why the bar is wine and not coral.
+- Bricolage Grotesque is self-hosted as one latin woff2 with weight and optical-size axes (78 KB, OFL). Space Grotesk, Inter, JetBrains Mono and their licences are deleted.
+- Project screenshots sit on flat coral plates. On cream their light pages had no visible edge, and a plate gives one without a rule or a shadow.
+- The GitHub picture downloaded fine (460x460 JPEG, 47 KB, alt "Galvin G Godsberry"). It is a drawn character, not a photo; it is used as the brief asks, and the report says so.
+- Deleted: `terminal.js`, `hero.js`, `hero.css`, `sections.css`, `motion.css`, along with the command palette, chapter crossfade, stats, certificate card, skill chips, showcase pin, spotlight and marquee. The brief's page has five parts, so the stats strip, certificate card and separate resume section are gone; the resume is a button in the hero and in Contact. `main.js` is 23 lines.
+- Copy: the Projects note keeps the v2 sentences about AI coding tools and free hosting. It is not in the brief's list, but it keeps the page honest about how the code is written. Each project's "decision" line comes from that project's README. FairSplit keeps "Express" because its `server/package.json` lists it.
+- JSON-LD lists both internships under `worksFor`. The eDiY Labs / PCI training has no dates on record, so none are given.
+- Reduced motion sets `transition: none`, not a 1ms duration. A duration turns on transitions for every property, and the name's vw-based size then animated from zero whenever the viewport changed.
+- `viewport-fit=cover` is gone: this is a scrolling document, and without the matching safe-area padding it would have put text under a phone's notch in landscape.
