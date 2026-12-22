@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#4A1B0C">
+  <meta name="theme-color" content="#F1F1EF">
   <title>Galvin G Godsberry, CSE student who builds and deploys web apps</title>
-  <meta name="description" content="Galvin G Godsberry is a 2nd-year CSE student at MSEC, Chennai. Five live web apps you can try, a web development internship, and a resume to download.">
+  <meta name="description" content="Galvin G Godsberry is a 2nd-year CSE student at MSEC, Chennai. Five live web apps with a small version of each to play on the page, plus experience and a resume to download.">
   <link rel="canonical" href="https://galvin70124o.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Galvin G Godsberry">
   <meta property="og:url" content="https://galvin70124o.github.io/">
   <meta property="og:title" content="Galvin G Godsberry, CSE student who builds and deploys web apps">
-  <meta property="og:description" content="2nd-year CSE student at MSEC, Chennai. Five live web apps you can try, a web development internship, and a resume to download.">
+  <meta property="og:description" content="2nd-year CSE student at MSEC, Chennai. Five live web apps with a small version of each to play on the page, plus experience and a resume to download.">
   <meta property="og:image" content="https://galvin70124o.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Galvin G Godsberry in large cream letters on a coral field, above the line: 2nd-year CSE student. I build web apps and deploy them.">
+  <meta property="og:image:alt" content="Galvin G Godsberry, with his five web apps shown side by side, each in its own colour.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Galvin G Godsberry, CSE student who builds and deploys web apps">
-  <meta name="twitter:description" content="2nd-year CSE student at MSEC, Chennai. Five live web apps you can try, a web development internship, and a resume to download.">
+  <meta name="twitter:description" content="2nd-year CSE student at MSEC, Chennai. Five live web apps with a small version of each to play on the page, plus experience and a resume to download.">
   <meta name="twitter:image" content="https://galvin70124o.github.io/assets/og.png">
-  <meta name="twitter:image:alt" content="Galvin G Godsberry in large cream letters on a coral field, above the line: 2nd-year CSE student. I build web apps and deploy them.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EC5F4A'/%3E%3Cpath d='M22.5 11.2A8 8 0 1 0 24 18.5h-7.5' fill='none' stroke='%234A1B0C' stroke-width='3.4'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="twitter:image:alt" content="Galvin G Godsberry, with his five web apps shown side by side, each in its own colour.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161616'/%3E%3Cpath d='M22.5 11.2A8 8 0 1 0 24 18.5h-7.5' fill='none' stroke='%23F1F1EF' stroke-width='3.4'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -59,8 +60,8 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="bar">
-    <a class="bar__name" href="#top">Galvin G Godsberry</a>
+  <header class="bar" id="top">
+    <a class="bar__name" href="#top">Galvin G</a>
     <nav aria-label="Main">
       <ul class="bar__links">
         <li><a href="#projects">Projects</a></li>
@@ -72,146 +73,161 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="name">
-      <!-- The picture sits in the name's word space. The letters are hidden from screen readers and the
-           picture's alt text is the name, so a screen reader reads the heading once. -->
-      <h1 class="name" id="name" aria-label="Galvin G Godsberry">
-        <span class="name__line"><span aria-hidden="true">Galvin</span> <img class="name__pic" src="assets/galvin.jpg" alt="Profile picture" width="460" height="460" fetchpriority="high"> <span aria-hidden="true">G</span></span>
-        <span class="name__line" aria-hidden="true">Godsberry</span>
-      </h1>
-      <p class="hero__lead">2nd-year CSE student at MSEC, Chennai. I build web apps and deploy them.</p>
-      <p class="hero__actions">
-        <a class="btn btn--wine" href="#projects">See my projects</a>
-        <a class="btn btn--cream" href="assets/resume.pdf" download="Galvin-G-Godsberry-Resume.pdf">Resume<span class="sr-only"> (PDF)</span></a>
-      </p>
-      <p class="hero__note">Looking for a software or JavaScript internship, now or summer 2027</p>
-    </section>
-
-    <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="head">
-        <h2 class="h2" id="projects-title" data-reveal>Projects</h2>
-        <p class="head__text" data-reveal style="--i:1">I pick the problem, then test, fix and deploy each app; the code is written with AI coding tools. They run on free hosting, so the first load can take up to a minute.</p>
+    <section class="hero" aria-labelledby="name">
+      <h1 class="name" id="name">Galvin G Godsberry</h1>
+      <div class="hero__row">
+        <p class="hero__lead">I build web apps and put them online. Five are live, and you can play with all of them on this page.</p>
+        <div class="hero__ask">
+          <p>2nd-year CSE student at MSEC, Chennai, looking for a software or JavaScript internship, now or summer 2027.</p>
+          <p class="acts"><a class="btn btn--main" href="#projects">Play the projects</a> <a class="btn btn--line" href="assets/resume.pdf" download="Galvin-G-Godsberry-Resume.pdf">Resume<span class="sr-only"> (PDF)</span></a></p>
+        </div>
+        <img class="hero__pic" src="assets/galvin.jpg" alt="Galvin's profile picture, an illustrated character" width="460" height="460" fetchpriority="high">
       </div>
-
-      <article class="project project--img-right" aria-labelledby="p-careerpilot">
-        <div class="project__info">
-          <h3 class="h3" id="p-careerpilot" data-reveal>CareerPilot AI</h3>
-          <p data-reveal style="--i:1">Upload a resume and get a career match, an ATS-style score with a checklist, and a plan for what to learn next.</p>
-          <p data-reveal style="--i:1">A built-in sample resume lets you try every feature without uploading your own.</p>
-          <p class="project__links" data-reveal style="--i:1">
-            <a class="link" href="https://careerpilotai-1.onrender.com" target="_blank" rel="noopener">Try it live<span class="sr-only">: CareerPilot AI (opens in a new tab)</span></a>
-            <a class="link" href="https://github.com/Galvin70124O/CareerPilotAI" target="_blank" rel="noopener">Code<span class="sr-only">: CareerPilot AI on GitHub (opens in a new tab)</span></a>
-          </p>
-        </div>
-        <div class="shot" data-reveal style="--i:2">
-          <img src="assets/projects/careerpilot.webp" srcset="assets/projects/careerpilot-700.webp 700w, assets/projects/careerpilot.webp 1400w" sizes="(min-width: 800px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="CareerPilot AI home page: a resume upload box under the line 'Find the career your resume is built for'.">
-        </div>
-      </article>
-
-      <article class="project project--img-left" aria-labelledby="p-fairsplit">
-        <div class="project__info">
-          <h3 class="h3" id="p-fairsplit" data-reveal>FairSplit</h3>
-          <p data-reveal style="--i:1">A shared-expense app for hostel rooms, trips and teams, with flexible splits, the fewest settle-up payments and UPI links.</p>
-          <p data-reveal style="--i:1">Its Express server hashes passwords with bcrypt and limits log-in attempts.</p>
-          <p class="project__links" data-reveal style="--i:1">
-            <a class="link" href="https://fairsplit-hw7i.onrender.com" target="_blank" rel="noopener">Try it live<span class="sr-only">: FairSplit (opens in a new tab)</span></a>
-            <a class="link" href="https://github.com/Galvin70124O/fairsplit" target="_blank" rel="noopener">Code<span class="sr-only">: FairSplit on GitHub (opens in a new tab)</span></a>
-          </p>
-        </div>
-        <div class="shot" data-reveal style="--i:2">
-          <img src="assets/projects/fairsplit.webp" srcset="assets/projects/fairsplit-700.webp 700w, assets/projects/fairsplit.webp 1400w" sizes="(min-width: 800px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FairSplit home page: 'Fair shares for shared rooms.' beside a sample room's spending split between four people.">
-        </div>
-      </article>
-
-      <article class="project project--wide" aria-labelledby="p-finsight">
-        <div class="shot" data-reveal>
-          <img src="assets/projects/finsight.webp" srcset="assets/projects/finsight-700.webp 700w, assets/projects/finsight.webp 1400w" sizes="100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FinSight AI home page: 'Know where your money goes', with a prompt to upload a bank statement.">
-        </div>
-        <div class="project__info">
-          <h3 class="h3" id="p-finsight" data-reveal style="--i:1">FinSight AI</h3>
-          <div class="project__text">
-            <p data-reveal style="--i:2">Upload a bank statement as CSV or Excel to see where the money went by category, with next month's spending forecast as a range.</p>
-            <p data-reveal style="--i:2">Statements are read in memory and never stored on disk.</p>
-            <p class="project__links" data-reveal style="--i:2">
-              <a class="link" href="https://finsight-ai-web-a409.onrender.com" target="_blank" rel="noopener">Try it live<span class="sr-only">: FinSight AI (opens in a new tab)</span></a>
-              <a class="link" href="https://github.com/Galvin70124O/FinSight-AI" target="_blank" rel="noopener">Code<span class="sr-only">: FinSight AI on GitHub (opens in a new tab)</span></a>
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <article class="project project--img-left" aria-labelledby="p-weather">
-        <div class="project__info">
-          <h3 class="h3" id="p-weather" data-reveal>Weather Data Analyzer</h3>
-          <p data-reveal style="--i:1">Compares a city's weather against its 1991 to 2020 climate normal, with up to three cities side by side.</p>
-          <p data-reveal style="--i:1">Every call to an outside weather service goes through a database cache, so the last answer still shows if OpenWeatherMap is down.</p>
-          <p class="project__links" data-reveal style="--i:1">
-            <a class="link" href="https://weather-data-analyzer-cz61.onrender.com" target="_blank" rel="noopener">Try it live<span class="sr-only">: Weather Data Analyzer (opens in a new tab)</span></a>
-            <a class="link" href="https://github.com/Galvin70124O/weather-data-analyzer" target="_blank" rel="noopener">Code<span class="sr-only">: Weather Data Analyzer on GitHub (opens in a new tab)</span></a>
-          </p>
-        </div>
-        <div class="shot" data-reveal style="--i:2">
-          <img src="assets/projects/weather.webp" srcset="assets/projects/weather-700.webp 700w, assets/projects/weather.webp 1400w" sizes="(min-width: 800px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="Weather Data Analyzer log-in page: 'Today's weather, and how unusual it is', with its three features listed.">
-        </div>
-      </article>
-
-      <article class="project project--img-right" aria-labelledby="p-forage">
-        <div class="project__info">
-          <h3 class="h3" id="p-forage" data-reveal>FORAGE</h3>
-          <p data-reveal style="--i:1">A team project: food consumption and waste analysis with demand prediction, as a Streamlit dashboard of what was bought, used and wasted, and what to use first.</p>
-          <p data-reveal style="--i:1">Waste counts only what was logged as thrown away, never what was bought minus what was eaten.</p>
-          <p class="project__links" data-reveal style="--i:1">
-            <a class="link" href="https://forage-pantry.streamlit.app/" target="_blank" rel="noopener">Try it live<span class="sr-only">: FORAGE (opens in a new tab)</span></a>
-            <a class="link" href="https://github.com/Galvin70124O/FORAGE" target="_blank" rel="noopener">Code<span class="sr-only">: FORAGE on GitHub (opens in a new tab)</span></a>
-          </p>
-        </div>
-        <div class="shot" data-reveal style="--i:2">
-          <img src="assets/projects/forage.webp" srcset="assets/projects/forage-700.webp 700w, assets/projects/forage.webp 1400w" sizes="(min-width: 800px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FORAGE overview dashboard: money spent, used and wasted this month, a waste gauge, a monthly waste chart and an action list.">
-        </div>
-      </article>
-
-      <p class="also" data-reveal>Also built: <a class="link" href="https://carbonfootprinttracker-m5me.onrender.com" target="_blank" rel="noopener">CarbonTrack<span class="sr-only"> (opens in a new tab)</span></a> (live), <a class="link" href="https://smart-irrigation-dld.vercel.app" target="_blank" rel="noopener">Smart Irrigation Controller<span class="sr-only"> (opens in a new tab)</span></a> (team, live) and a sign-language translation glove (team)</p>
-    </section>
-
-    <section class="experience" id="experience" aria-labelledby="experience-title">
-      <h2 class="h2" id="experience-title" data-reveal>Experience</h2>
-      <ul class="jobs">
-        <li class="job">
-          <h3 class="h3" data-reveal style="--i:1">Web Development Intern</h3>
-          <p class="job__where" data-reveal style="--i:1">Empower Software Hub, 6 June to 6 July 2026</p>
-          <p data-reveal style="--i:2">Contributed to the company's website product page.</p>
-        </li>
-        <li class="job">
-          <h3 class="h3" data-reveal style="--i:1">Internship-cum-Training</h3>
-          <p class="job__where" data-reveal style="--i:1">eDiY Labs / PCI, 24 hours</p>
-          <p data-reveal style="--i:2">AI at the Edge: Design, Train &amp; Deploy Smart Models.</p>
-        </li>
+      <ul class="doors" aria-label="The five apps">
+        <li class="door c-careerpilot"><a href="#careerpilot"><b>CareerPilot AI</b><span>Resume to career match</span><img src="assets/projects/careerpilot-700.webp" width="700" height="438" alt="" decoding="async"></a></li>
+        <li class="door c-fairsplit"><a href="#fairsplit"><b>FairSplit</b><span>Shared bills, settled</span><img src="assets/projects/fairsplit-700.webp" width="700" height="438" alt="" decoding="async"></a></li>
+        <li class="door c-finsight"><a href="#finsight"><b>FinSight AI</b><span>Bank statement, sorted</span><img src="assets/projects/finsight-700.webp" width="700" height="438" alt="" decoding="async"></a></li>
+        <li class="door c-weather"><a href="#weather"><b>Weather Data Analyzer</b><span>Is today unusual?</span><img src="assets/projects/weather-700.webp" width="700" height="438" alt="" decoding="async"></a></li>
+        <li class="door c-forage"><a href="#forage"><b>FORAGE</b><span>Less food in the bin</span><img src="assets/projects/forage-700.webp" width="700" height="438" alt="" decoding="async"></a></li>
       </ul>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 class="h2" id="about-title" data-reveal>About</h2>
-      <div class="about__body">
-        <p class="about__text" data-reveal style="--i:1">I'm a 2nd-year B.E. CSE student at MSEC, Chennai, graduating in 2029. I build Python and web apps, deploy them, and can walk you through how each one works.</p>
-        <p class="about__tools" data-reveal style="--i:2">Tools I use: Python, C, Java, JavaScript, HTML, CSS, Flask, SQL, Git, GitHub</p>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="intro">
+        <h2 id="projects-title">Five live apps. Play them here.</h2>
+        <div class="intro__side">
+          <p>Each app below has a small working version, built from the real app's own rules or data. While you play, the page wakes the real one.</p>
+          <p>I pick the problem, then test, fix and deploy. The code is written with AI coding tools, and I can walk you through how each app works.</p>
+        </div>
+      </div>
+      <div class="pages">
+      <div class="mark" id="careerpilot"></div>
+      <article class="pg pg--careerpilot c-careerpilot" aria-labelledby="t-careerpilot">
+        <div class="pg__grid">
+          <div class="pn pn--title" ><div class="pn__in"><h3 id="t-careerpilot">CareerPilot AI</h3></div></div>
+          <div class="pn pn--about"><div class="pn__in">
+            <p>Upload a resume and get a career match, an ATS-style score with a checklist, and a plan for what to learn next.</p>
+            <p class="acts"><a class="btn btn--main" href="https://careerpilotai-1.onrender.com" target="_blank" rel="noopener">Open the real app<span class="sr-only">: CareerPilot AI (opens in a new tab)</span></a> <a class="btn btn--line" href="https://github.com/Galvin70124O/CareerPilotAI" target="_blank" rel="noopener">Code<span class="sr-only">: CareerPilot AI on GitHub (opens in a new tab)</span></a></p>
+            <p class="wake" data-wake="https://careerpilotai-1.onrender.com">Free hosting naps when nobody visits, so the first load can take a minute.</p>
+          </div></div>
+          <div class="pn pn--demo"><div class="pn__in">
+            <h4>Tap the skills you have</h4>
+            <div class="demo" data-demo="career"><p>The real app has a sample resume built in, so you can try it without uploading yours.</p></div>
+          </div></div>
+          <div class="pn pn--shot "><div class="pn__in"><img src="assets/projects/careerpilot.webp" srcset="assets/projects/careerpilot-700.webp 700w, assets/projects/careerpilot.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="CareerPilot AI report for its sample resume: Data Science as the best match, a resume score of 91 and the skill gap."></div></div>
+        </div>
+      </article>
+      <div class="mark" id="fairsplit"></div>
+      <article class="pg pg--fairsplit c-fairsplit" aria-labelledby="t-fairsplit">
+        <div class="pg__grid">
+          <div class="pn pn--title" ><div class="pn__in"><h3 id="t-fairsplit">FairSplit</h3></div></div>
+          <div class="pn pn--about"><div class="pn__in">
+            <p>Shared expenses for hostel rooms, trips and teams: flexible splits, the fewest settle-up payments, and UPI links to pay.</p>
+            <p class="acts"><a class="btn btn--main" href="https://fairsplit-hw7i.onrender.com" target="_blank" rel="noopener">Open the real app<span class="sr-only">: FairSplit (opens in a new tab)</span></a> <a class="btn btn--line" href="https://github.com/Galvin70124O/fairsplit" target="_blank" rel="noopener">Code<span class="sr-only">: FairSplit on GitHub (opens in a new tab)</span></a></p>
+            <p class="wake" data-wake="https://fairsplit-hw7i.onrender.com">Free hosting naps when nobody visits, so the first load can take a minute.</p>
+          </div></div>
+          <div class="pn pn--demo"><div class="pn__in">
+            <h4>Who paid? Change it</h4>
+            <div class="demo" data-demo="split"><p>The real app nets everyone out and shows the fewest payments that settle the group.</p></div>
+          </div></div>
+          <div class="pn pn--shot "><div class="pn__in"><img src="assets/projects/fairsplit.webp" srcset="assets/projects/fairsplit-700.webp 700w, assets/projects/fairsplit.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FairSplit home page: 'Fair shares for shared rooms' beside a sample room's spending split between four people."></div></div>
+        </div>
+      </article>
+      <div class="mark" id="finsight"></div>
+      <article class="pg pg--finsight c-finsight" aria-labelledby="t-finsight">
+        <div class="pg__grid">
+          <div class="pn pn--title" ><div class="pn__in"><h3 id="t-finsight">FinSight AI</h3></div></div>
+          <div class="pn pn--about"><div class="pn__in">
+            <p>Upload a bank statement as CSV or Excel and see where the money went, with next month's spending forecast as a range. Files are read in memory and never stored on disk.</p>
+            <p class="acts"><a class="btn btn--main" href="https://finsight-ai-web-a409.onrender.com" target="_blank" rel="noopener">Open the real app<span class="sr-only">: FinSight AI (opens in a new tab)</span></a> <a class="btn btn--line" href="https://github.com/Galvin70124O/FinSight-AI" target="_blank" rel="noopener">Code<span class="sr-only">: FinSight AI on GitHub (opens in a new tab)</span></a></p>
+            <p class="wake" data-wake="https://finsight-ai-web-a409.onrender.com">Free hosting naps when nobody visits, so the first load can take a minute.</p>
+          </div></div>
+          <div class="pn pn--demo"><div class="pn__in">
+            <h4>Type a messy bank line</h4>
+            <div class="demo" data-demo="bank"><p>The real app sorts every line of a statement into a category for you.</p></div>
+          </div></div>
+          <div class="pn pn--shot "><div class="pn__in"><img src="assets/projects/finsight.webp" srcset="assets/projects/finsight-700.webp 700w, assets/projects/finsight.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FinSight AI overview: balance, income and spending by month, and a ranked list of where the money goes."></div></div>
+        </div>
+      </article>
+      <div class="mark" id="weather"></div>
+      <article class="pg pg--weather c-weather" aria-labelledby="t-weather">
+        <div class="pg__grid">
+          <div class="pn pn--title" ><div class="pn__in"><h3 id="t-weather">Weather Data Analyzer</h3></div></div>
+          <div class="pn pn--about"><div class="pn__in">
+            <p>Today's weather, and how unusual it is. Compares up to three cities with their 1991 to 2020 climate normal, and keeps showing the last answer if the weather service goes down.</p>
+            <p class="acts"><a class="btn btn--main" href="https://weather-data-analyzer-cz61.onrender.com" target="_blank" rel="noopener">Open the real app<span class="sr-only">: Weather Data Analyzer (opens in a new tab)</span></a> <a class="btn btn--line" href="https://github.com/Galvin70124O/weather-data-analyzer" target="_blank" rel="noopener">Code<span class="sr-only">: Weather Data Analyzer on GitHub (opens in a new tab)</span></a></p>
+            <p class="wake" data-wake="https://weather-data-analyzer-cz61.onrender.com">Free hosting naps when nobody visits, so the first load can take a minute.</p>
+          </div></div>
+          <div class="pn pn--demo"><div class="pn__in">
+            <h4>Is today unusual?</h4>
+            <div class="demo" data-demo="weather"><p>The real app compares any city with its 30-year climate normal.</p></div>
+          </div></div>
+          <div class="pn pn--shot "><div class="pn__in"><img src="assets/projects/weather.webp" srcset="assets/projects/weather-700.webp 700w, assets/projects/weather.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="1293" loading="lazy" decoding="async" alt="Weather Data Analyzer city page for London: current conditions, a five-day forecast and the past 30 days against normal."></div></div>
+        </div>
+      </article>
+      <div class="mark" id="forage"></div>
+      <article class="pg pg--forage c-forage" aria-labelledby="t-forage">
+        <div class="pg__grid">
+          <div class="pn pn--title" ><div class="pn__in"><h3 id="t-forage">FORAGE</h3></div></div>
+          <div class="pn pn--about"><div class="pn__in">
+            <p>A team project that tracks what a kitchen buys, uses and wastes, then says what to use first and what to buy. Only food logged as thrown away counts as waste.</p>
+            <p class="acts"><a class="btn btn--main" href="https://forage-pantry.streamlit.app/" target="_blank" rel="noopener">Open the real app<span class="sr-only">: FORAGE (opens in a new tab)</span></a> <a class="btn btn--line" href="https://github.com/Galvin70124O/FORAGE" target="_blank" rel="noopener">Code<span class="sr-only">: FORAGE on GitHub (opens in a new tab)</span></a></p>
+            <p class="wake">If Streamlit has put it to sleep, press its wake button and give it a minute.</p>
+          </div></div>
+          <div class="pn pn--demo"><div class="pn__in">
+            <h4>Slide the week forward</h4>
+            <div class="demo" data-demo="forage"><p>The real app warns you before food expires and says what to use first.</p></div>
+          </div></div>
+          <div class="pn pn--shot "><div class="pn__in"><img src="assets/projects/forage.webp" srcset="assets/projects/forage-700.webp 700w, assets/projects/forage.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="875" loading="lazy" decoding="async" alt="FORAGE overview dashboard: food bought, used and wasted this month, a waste gauge and an action list."></div></div>
+        </div>
+      </article>
+      </div>
+      <div class="also">
+        <h3>Also built</h3>
+        <ul>
+          <li><a href="https://carbonfootprinttracker-m5me.onrender.com" target="_blank" rel="noopener"><b>CarbonTrack</b><span>carbon footprint tracker, live</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://smart-irrigation-dld.vercel.app" target="_blank" rel="noopener"><b>Smart Irrigation Controller</b><span>team project, live</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><p><b>Sign-language glove</b><span>team project, hardware</span></p></li>
+        </ul>
       </div>
     </section>
 
+    <section class="life" aria-label="Experience and about">
+      <div class="pn life__xp" id="experience"><div class="pn__in">
+        <h2>Experience</h2>
+        <ul class="jobs">
+          <li><h3>Web Development Intern</h3><p class="when">Empower Software Hub, 6 June to 6 July 2026</p><p>Learned JavaScript and contributed to the company's website product page.</p></li>
+          <li><h3>Internship-cum-Training</h3><p class="when">eDiY Labs / PCI, June 2026, 24 hours</p><p>AI at the Edge: designing, training and deploying smart models.</p></li>
+        </ul>
+      </div></div>
+      <div class="pn life__me" id="about"><div class="pn__in">
+        <h2>About</h2>
+        <p>I'm in the 2nd year of a B.E. in CSE at MSEC, Chennai, graduating in 2029. Outside class I play guitar, keyboard and Valorant.</p>
+        <p>In 2024 I won three inter-school cultural tournaments.</p>
+      </div></div>
+      <div class="pn life__tools"><div class="pn__in">
+        <h2>Tools I use</h2>
+        <p class="tools">Python, C, Java, JavaScript, HTML, CSS, Flask, SQL, Git, GitHub</p>
+      </div></div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="h2" id="contact-title" data-reveal>Hiring? Write to me</h2>
-      <p class="contact__email" data-reveal style="--i:1"><a href="mailto:galvin.g.godsberry@gmail.com">galvin.g.godsberry@<wbr>gmail.com</a></p>
-      <p class="contact__links" data-reveal style="--i:2">
-        <a class="link" href="https://www.linkedin.com/in/galvin-g-53778b3a1/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="link" href="https://github.com/Galvin70124O" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="btn btn--wine" href="assets/resume.pdf" download="Galvin-G-Godsberry-Resume.pdf">Download resume<span class="sr-only"> (PDF)</span></a>
-      </p>
+      <h2 id="contact-title">Hiring? Write to me</h2>
+      <div class="pn contact__box"><div class="pn__in">
+        <p class="mail"><a href="mailto:galvin.g.godsberry@gmail.com?subject=Internship">galvin.g.godsberry@<wbr>gmail.com</a></p>
+        <p class="acts">
+          <button class="btn btn--main" type="button" data-copy="galvin.g.godsberry@gmail.com" hidden>Copy email</button>
+          <a class="btn btn--line" href="assets/resume.pdf" download="Galvin-G-Godsberry-Resume.pdf">Resume<span class="sr-only"> (PDF)</span></a>
+          <a class="btn btn--line" href="https://www.linkedin.com/in/galvin-g-53778b3a1/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn--line" href="https://github.com/Galvin70124O" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      </div></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer__name" data-reveal><span>Galvin G</span> <span>Godsberry</span></p>
-  </footer>
+  <footer class="foot"><p>Galvin G Godsberry, Chennai. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).</p><p><a href="#top">Back to the top</a></p></footer>
 
   <script src="main.js" defer></script>
+  <script src="demos.js" defer></script>
 </body>
 </html>
