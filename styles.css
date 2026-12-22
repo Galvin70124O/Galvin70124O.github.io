@@ -211,10 +211,13 @@ h4 { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02e
 @media (max-width: 899px) {
   .hero { display: block; min-height: 0; }
   .name { white-space: normal; font-size: calc((100vw - 2 * var(--m)) / 5); line-height: 0.9; padding-top: 14px; }
-  .hero__row { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  .hero__pic { order: -1; width: 112px; }
+  .hero__row { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; padding-top: 24px; }
+  .hero__lead { grid-column: 1; }
+  .hero__pic { grid-column: 2; grid-row: 1; width: clamp(104px, 29vw, 132px); }
+  .hero__ask { grid-column: 1 / -1; }
   .doors { display: block; }
   .door { height: 124px; }
+  .door a { padding-inline: var(--m); }
   .door b { font-size: 22px; white-space: normal; max-width: 44vw; }
   .door span { font-size: 16px; max-width: 44vw; white-space: normal; line-height: 1.3; }
   .door img { left: 52%; top: 20px; width: 78vw; }
@@ -241,8 +244,11 @@ h4 { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02e
   .contact { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .bar { padding-block: 10px 4px; }
-  .bar__links { gap: 0 20px; }
+  .bar { min-height: 0; padding-block: 6px 0; }
+  .bar__name { display: none; } /* the big name is right below */
+  .bar nav { width: 100%; }
+  .bar__links { justify-content: space-between; gap: 0 8px; font-size: min(18px, 4.9vw); }
+  .hero__lead { font-size: clamp(19px, 5.4vw, 22px); }
   .bill { grid-template-columns: 1fr; }
   .bill .chips { display: grid; grid-template-columns: repeat(4, 1fr); }
   .chip { padding: 0 12px; }
