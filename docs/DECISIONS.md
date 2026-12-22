@@ -52,3 +52,19 @@
 - JSON-LD lists both internships under `worksFor`. The eDiY Labs / PCI training has no dates on record, so none are given.
 - Reduced motion sets `transition: none`, not a 1ms duration. A duration turns on transitions for every property, and the name's vw-based size then animated from zero whenever the viewport changed.
 - `viewport-fit=cover` is gone: this is a scrolling document, and without the matching safe-area padding it would have put text under a phone's notch in landscape.
+
+## v6 (branch `v6-manga`, 2026-12-22)
+
+- v3's coral is replaced by a manga spread: ink, paper and one orange taken from the profile picture. `DESIGN.md` is rewritten.
+- The apps sleep on free hosting, so a visitor could leave before seeing one work. `demos.js` puts a small working version of each on the page, and using one sends a single request that wakes the real app.
+- The small versions reuse the apps' own data and rules: CareerPilot's skill weights, FairSplit's greedy settle-up, FinSight's keyword rules, the Weather app's 15-day-window normals (1991 to 2020), FORAGE's shelf lives and 3-day rule. Each says what it leaves out.
+- Weather readings come from Open-Meteo in the visitor's browser, with no key. If the request fails, the chart shows the normal and says so. The footer carries the credit.
+- Nothing animates on load, as the owner asked.
+- CareerPilot, FinSight and Weather screenshots now show the apps in use instead of home and log-in pages.
+- When the keyboard moves into a pinned page that is covered, `main.js` scrolls that page back into view.
+
+## v7 (branch `v7`, 2026-12-22)
+
+- The owner liked v6 and its playable apps but found the manga styling too comical, and said the colours need not follow the profile picture. The styling is replaced; the small versions and their logic are unchanged.
+- Colour now comes from the five apps, one field each. The profile picture is shown in grey so it can be swapped for any photo.
+- The hero's five doors replace the speed lines as the opening moment and link straight to each project.

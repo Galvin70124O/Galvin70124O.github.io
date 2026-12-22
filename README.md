@@ -1,6 +1,6 @@
 # Galvin G Godsberry, portfolio
 
-My one-page portfolio. It shows my name, my five live web apps with screenshots and links, my two internships, a short about, and how to reach me. The resume downloads as a PDF. It's plain HTML, CSS and JavaScript with no build step, so GitHub Pages serves it as it is.
+My one-page portfolio. Each of my five live web apps has a small working version you can play on the page, next to a screenshot and links to the real app and its code. It's plain HTML, CSS and JavaScript with no build step, so GitHub Pages serves it as it is. Built with AI coding tools.
 
 ## Run it locally
 
@@ -18,10 +18,11 @@ The site is published from the `master` branch of `Galvin70124O.github.io`, at h
 
 ## How the page is built
 
-- Five parts, each a solid field of colour with a hard edge: coral hero, cream projects, wine experience, cream about, coral contact, then a wine footer. `DESIGN.md` has the colours, sizes and rules.
-- The name is set in Bricolage Grotesque (`assets/fonts/`), with my GitHub picture between "Galvin" and "G". Everything else uses the system font.
-- Each project is an `<article class="project">` in `index.html`. The class `project--img-right`, `project--img-left` or `project--wide` decides where the screenshot goes. Screenshots live in `assets/projects/` at 1400 and 700 pixels wide.
-- `styles.css` holds all the styles. `main.js` (23 lines) fades and lifts each section's parts in as you scroll to them. It only hides parts that start below the first screen, so without JavaScript nothing is hidden. With reduced motion turned on nothing moves.
+- `index.html` has all the text. Each project is an `<article class="pg">` with four panels: title, about, small version and screenshot.
+- `styles.css` has the colours, one per app, and the layout. `DESIGN.md` explains the rules.
+- `main.js` stacks the project pages, ties the motion to the scroll and wakes the live apps.
+- `demos.js` has the five small versions. Their rules and data come from the apps' own repositories.
+- Without JavaScript the page still shows every project, screenshot and link. With reduced motion turned on nothing moves.
 
 ## Changing the picture
 
@@ -33,4 +34,4 @@ The Resume button in the hero and the "Download resume" button in Contact both d
 
 ## Licences
 
-Bricolage Grotesque is under the SIL Open Font License; the licence text is in `assets/fonts/`. The project screenshots are of my own apps.
+Schibsted Grotesk is under the SIL Open Font License; the licence text is in `assets/fonts/`. The project screenshots are of my own apps. Weather data is from Open-Meteo (CC BY 4.0).
